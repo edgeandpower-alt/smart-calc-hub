@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS 구독 서비스 수익성(LTV·CAC·이탈률·손익분기) 시뮬레이터 | Smart Calc Hub</title>
+  <meta name="description" content="구독 단가(ARPU), 월간 해지율(Churn), 고객획득비용(CAC)으로 SaaS 생존 지표와 12개월 예상 MRR을 분석합니다.">
+  <meta name="keywords" content="SaaS LTV CAC 계산기, 구독 서비스 손익분기점 계산, MRR 이탈률 시뮬레이터, SaaS Unit Economics Calculator">
+  <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/saas-ltv-cac-runway-simulator/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SaaS 구독 서비스 수익성(LTV·CAC·이탈률·손익분기) 시뮬레이터", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/saas-ltv-cac-runway-simulator/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "초기 마이크로 SaaS에서 가장 이상적인 LTV:CAC 비율은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "일반적으로 LTV:CAC가 3.0x 이상이고 CAC 회수 기간이 6~12개월 이내일 때 마케팅 예산을 공격적으로 증액해도 현금흐름이 유지됩니다."}}, {"@type": "Question", "name": "광고비를 늘리는 것과 해지율(Churn)을 1% 낮추는 것 중 무엇이 수익에 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "월 해지율을 5%에서 3%로 낮추면 고객 생애 가치(LTV)가 66% 이상 급증하여 동일한 유입 트래픽에서도 순이익이 복리로 상승합니다."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../../index.html">⚡ Smart Calc & Pro Toolkit Hub</a>
+      <a href="../../index.html">전체 계산기 보기 →</a>
+    </header>
+
+    <span class="badge">스타트업·SaaS 재무 (글로벌 B2B 고마진)</span>
+    <h1>SaaS 구독 서비스 수익성(LTV·CAC·이탈률·손익분기) 시뮬레이터</h1>
+    <p class="subtitle">구독 단가(ARPU), 월간 해지율(Churn), 고객획득비용(CAC)으로 SaaS 생존 지표와 12개월 예상 MRR을 분석합니다.</p>
+
+    <div class="calc-grid">
+      <section class="panel" aria-label="입력 항목">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 조건 입력</h2>
+        
+            <div class="field">
+              <label for="num_arpu"><span>월평균 고객당 매출 ARPU ($)</span></label>
+              <input type="number" id="num_arpu" value="29" min="5" max="2000" step="1">
+              <input type="range" id="rng_arpu" value="29" min="5" max="2000" step="1">
+            </div>
+            
+            <div class="field">
+              <label for="num_churn_pct"><span>월간 구독 해지율 Churn (%)</span></label>
+              <input type="number" id="num_churn_pct" value="4.5" min="0.5" max="30" step="0.5">
+              <input type="range" id="rng_churn_pct" value="4.5" min="0.5" max="30" step="0.5">
+            </div>
+            
+            <div class="field">
+              <label for="num_cac"><span>고객 1명 획득 비용 CAC ($)</span></label>
+              <input type="number" id="num_cac" value="120" min="5" max="5000" step="5">
+              <input type="range" id="rng_cac" value="120" min="5" max="5000" step="5">
+            </div>
+            
+            <div class="field">
+              <label for="num_new_users"><span>월간 신규 유료 가입자 수 (명)</span></label>
+              <input type="number" id="num_new_users" value="80" min="5" max="10000" step="5">
+              <input type="range" id="rng_new_users" value="80" min="5" max="10000" step="5">
+            </div>
+            
+      </section>
+
+      <section class="panel" aria-label="계산 결과">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ 실시간 시뮬레이션 결과</h2>
+        <div class="result-hero">
+          <div class="lbl" id="res_primary_label">계산 중...</div>
+          <div class="val" id="res_primary_val">-</div>
+        </div>
+        <div class="metrics-list" id="res_metrics"></div>
+      </section>
+    </div>
+
+    <div class="cta-box" id="pro-pack">
+      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 실무 시간을 90% 아껴주는 전문가용 자동화 패키지</div>
+      <h2 style="font-size:1.25rem;color:#fff;">Micro-SaaS 24-Month Financial Model &amp; Cohort Churn Analyzer Pack</h2>
+      <p style="color:#cbd5e1;font-size:0.94rem;">24개월 MRR/현금흐름 재무모델 CSV + 코호트 이탈률 분석 Python 스크립트 + 가격 티어 설계 가이드북</p>
+      <a class="btn-cta" href="#pro-pack" target="_blank" rel="noopener">
+        SaaS 24개월 재무모델 시트 + 코호트 분석 코드팩 다운로드 ($19)
+      </a>
+    </div>
+
+    <div class="aff-box">
+      <div>
+        <strong style="color:#fff;">💡 추천 실무 리소스:</strong>
+        <span style="color:var(--muted);margin-left:6px;">글로벌 결제를 5분 만에 붙이는 해외 MoR 결제/구독 인프라</span>
+      </div>
+      <a href="#pro-pack" target="_blank" rel="noopener sponsored">자세히 알아보기 →</a>
+    </div>
+
+    <div class="ad-slot-placeholder" aria-hidden="true">맞춤형 금융·비즈니스 스폰서 영역</div>
+
+    <section style="margin-top:32px;">
+      <h2 style="font-size:1.3rem;margin-bottom:14px;">자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item"><h3>Q. 초기 마이크로 SaaS에서 가장 이상적인 LTV:CAC 비율은 얼마인가요?</h3><p style="color:var(--muted)">일반적으로 LTV:CAC가 3.0x 이상이고 CAC 회수 기간이 6~12개월 이내일 때 마케팅 예산을 공격적으로 증액해도 현금흐름이 유지됩니다.</p></div><div class="faq-item"><h3>Q. 광고비를 늘리는 것과 해지율(Churn)을 1% 낮추는 것 중 무엇이 수익에 유리한가요?</h3><p style="color:var(--muted)">월 해지율을 5%에서 3%로 낮추면 고객 생애 가치(LTV)가 66% 이상 급증하여 동일한 유입 트래픽에서도 순이익이 복리로 상승합니다.</p></div>
+    </section>
+
+    <section style="margin-top:36px;">
+      <h2 style="font-size:1.3rem;margin-bottom:8px;">함께 쓰면 수익·절세 효과가 커지는 계산기</h2>
+      <div class="related-grid"><a class="tool-card" href="../../tools/kr-freelancer-net-income-calculator/"><span class="badge">세무·금융 (국내 고단가 CPC)</span><h3>프리랜서·1인 사업자 실수령액 &amp; 종합소득세·건보료 통합 계산기</h3><p>3.3% 원천징수 후 실제 통장에 남는 순수익, 단순/기준경비율 종소세, 지역가입자 건강보험료까지 3초 만에 계산하세요....</p></a><a class="tool-card" href="../../tools/llm-api-token-cost-calculator/"><span class="badge">AI·클라우드 FinOps (글로벌 달러 수익)</span><h3>AI LLM API 토큰 비용 &amp; 프롬프트 캐싱 절감액 계산기 (한/영 지원)</h3><p>일일 요청 수, 입력/출력 토큰, 캐시 적중률만 넣으면 월간 API 청구 금액과 프롬프트 최적화 절감액을 즉시 산출합니다....</p></a><a class="tool-card" href="../../tools/kr-us-stock-tax-dividend-calculator/"><span class="badge">재테크·투자 (국내 고단가 금융 CPC)</span><h3>미국주식 양도소득세(250만 원 공제) &amp; 배당 재투자 복리 계산기</h3><p>해외주식 매도 차익에 대한 22% 양도세 계산과 손익통산 절세액, 배당금 세후 복리 성장치를 한 번에 시뮬레이션하세요....</p></a></div>
+    </section>
+
+    <footer>
+      <p>© 2026 Smart Calc & Pro Toolkit Hub · 본 계산 결과는 참고용 시뮬레이션이며 법적·세무적 최종 자문을 대체하지 않습니다.</p>
+    </footer>
+  </div>
+
+  <script>
+    const INPUT_IDS = ["arpu", "churn_pct", "cac", "new_users"];
+    function compute(v) {
+      
+            const grossMargin = 0.85;
+            const churn = v.churn_pct / 100;
+            const ltv = (v.arpu * grossMargin) / churn;
+            const ratio = ltv / v.cac;
+            const paybackMonths = v.cac / (v.arpu * grossMargin);
+            let activeUsers = 0;
+            for (let m = 0; m < 12; m++) {
+                activeUsers = activeUsers * (1 - churn) + v.new_users;
+            }
+            const mrr12 = activeUsers * v.arpu;
+            return {
+                primary_label: "LTV : CAC 수익성 배수 (3.0x 이상 건전)",
+                primary_value: ratio.toFixed(2) + "x (" + (ratio >= 3 ? "우수 수익구조" : "개선 필요") + ")",
+                metrics: [
+                    { label: "고객 생애 가치 ( 예상 LTV )", value: "$" + ltv.toFixed(0) },
+                    { label: "CAC 회수 기간 (Payback Period)", value: paybackMonths.toFixed(1) + " 개월" },
+                    { label: "12개월 후 예상 누적 유료 구독자", value: Math.round(activeUsers).toLocaleString() + " 명" },
+                    { label: "12개월 후 예상 월간 반복매출 (MRR)", value: "$" + Math.round(mrr12).toLocaleString() + " / 월" }
+                ]
+            };
+        
+    }
+    function refresh() {
+      const vals = {};
+      for (const id of INPUT_IDS) {
+        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
+      }
+      const out = compute(vals);
+      document.getElementById('res_primary_label').textContent = out.primary_label;
+      document.getElementById('res_primary_val').textContent = out.primary_value;
+      const box = document.getElementById('res_metrics');
+      box.innerHTML = out.metrics.map(m =>
+        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
+      ).join('');
+    }
+    for (const id of INPUT_IDS) {
+      const numEl = document.getElementById('num_' + id);
+      const rngEl = document.getElementById('rng_' + id);
+      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
+      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+    }
+    refresh();
+  </script>
+</body>
+</html>

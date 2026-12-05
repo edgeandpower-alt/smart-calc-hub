@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI LLM API 토큰 비용 &amp; 프롬프트 캐싱 절감액 계산기 (한/영 지원) | Smart Calc Hub</title>
+  <meta name="description" content="일일 요청 수, 입력/출력 토큰, 캐시 적중률만 넣으면 월간 API 청구 금액과 프롬프트 최적화 절감액을 즉시 산출합니다.">
+  <meta name="keywords" content="LLM API 비용 계산기, 토큰 요금 계산기, AI 서비스 서버비 계산, LLM API Cost Calculator">
+  <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/llm-api-token-cost-calculator/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AI LLM API 토큰 비용 & 프롬프트 캐싱 절감액 계산기 (한/영 지원)", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/llm-api-token-cost-calculator/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "LLM API 비용에서 입력 토큰보다 출력 토큰이 왜 더 비싼가요?", "acceptedAnswer": {"@type": "Answer", "text": "출력 토큰은 자기회귀(Autoregressive) 방식으로 매 토큰마다 메모리 대역폭을 점유하며 순차 생성되므로 단가가 통상 3~5배 높게 책정됩니다."}}, {"@type": "Question", "name": "프롬프트 캐싱만으로 실제 API 비용을 얼마나 줄일 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "시스템 프롬프트와 고정 문서 컨텍스트를 앞단에 배치하면 반복 호출 시 입력 토큰 비용의 최대 50~90%를 즉시 절감할 수 있습니다."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../../index.html">⚡ Smart Calc & Pro Toolkit Hub</a>
+      <a href="../../index.html">전체 계산기 보기 →</a>
+    </header>
+
+    <span class="badge">AI·클라우드 FinOps (글로벌 달러 수익)</span>
+    <h1>AI LLM API 토큰 비용 &amp; 프롬프트 캐싱 절감액 계산기 (한/영 지원)</h1>
+    <p class="subtitle">일일 요청 수, 입력/출력 토큰, 캐시 적중률만 넣으면 월간 API 청구 금액과 프롬프트 최적화 절감액을 즉시 산출합니다.</p>
+
+    <div class="calc-grid">
+      <section class="panel" aria-label="입력 항목">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 조건 입력</h2>
+        
+            <div class="field">
+              <label for="num_daily_reqs"><span>일일 API 호출 건수 (건)</span></label>
+              <input type="number" id="num_daily_reqs" value="5000" min="100" max="500000" step="100">
+              <input type="range" id="rng_daily_reqs" value="5000" min="100" max="500000" step="100">
+            </div>
+            
+            <div class="field">
+              <label for="num_input_tokens"><span>호출당 평균 입력 토큰 수</span></label>
+              <input type="number" id="num_input_tokens" value="1800" min="100" max="32000" step="100">
+              <input type="range" id="rng_input_tokens" value="1800" min="100" max="32000" step="100">
+            </div>
+            
+            <div class="field">
+              <label for="num_output_tokens"><span>호출당 평균 출력 토큰 수</span></label>
+              <input type="number" id="num_output_tokens" value="600" min="50" max="8000" step="50">
+              <input type="range" id="rng_output_tokens" value="600" min="50" max="8000" step="50">
+            </div>
+            
+            <div class="field">
+              <label for="num_cache_hit"><span>프롬프트 캐싱 적중률 (%)</span></label>
+              <input type="number" id="num_cache_hit" value="45" min="0" max="95" step="5">
+              <input type="range" id="rng_cache_hit" value="45" min="0" max="95" step="5">
+            </div>
+            
+      </section>
+
+      <section class="panel" aria-label="계산 결과">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ 실시간 시뮬레이션 결과</h2>
+        <div class="result-hero">
+          <div class="lbl" id="res_primary_label">계산 중...</div>
+          <div class="val" id="res_primary_val">-</div>
+        </div>
+        <div class="metrics-list" id="res_metrics"></div>
+      </section>
+    </div>
+
+    <div class="cta-box" id="pro-pack">
+      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 실무 시간을 90% 아껴주는 전문가용 자동화 패키지</div>
+      <h2 style="font-size:1.25rem;color:#fff;">AI SaaS LLM Cost Guardrail &amp; FinOps Automation Kit (Python + CSV)</h2>
+      <p style="color:#cbd5e1;font-size:0.94rem;">실시간 토큰 한도 차단 Python 미들웨어 + 모델별 단가 비교 시트 + 시스템 프롬프트 압축 플레이북</p>
+      <a class="btn-cta" href="#pro-pack" target="_blank" rel="noopener">
+        LLM 비용 절감 Python 코드 + FinOps 예산 시트 다운로드 ($15)
+      </a>
+    </div>
+
+    <div class="aff-box">
+      <div>
+        <strong style="color:#fff;">💡 추천 실무 리소스:</strong>
+        <span style="color:var(--muted);margin-left:6px;">AI 워크로드 무중단 배포를 위한 크레딧 지원 클라우드 호스팅</span>
+      </div>
+      <a href="#pro-pack" target="_blank" rel="noopener sponsored">자세히 알아보기 →</a>
+    </div>
+
+    <div class="ad-slot-placeholder" aria-hidden="true">맞춤형 금융·비즈니스 스폰서 영역</div>
+
+    <section style="margin-top:32px;">
+      <h2 style="font-size:1.3rem;margin-bottom:14px;">자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item"><h3>Q. LLM API 비용에서 입력 토큰보다 출력 토큰이 왜 더 비싼가요?</h3><p style="color:var(--muted)">출력 토큰은 자기회귀(Autoregressive) 방식으로 매 토큰마다 메모리 대역폭을 점유하며 순차 생성되므로 단가가 통상 3~5배 높게 책정됩니다.</p></div><div class="faq-item"><h3>Q. 프롬프트 캐싱만으로 실제 API 비용을 얼마나 줄일 수 있나요?</h3><p style="color:var(--muted)">시스템 프롬프트와 고정 문서 컨텍스트를 앞단에 배치하면 반복 호출 시 입력 토큰 비용의 최대 50~90%를 즉시 절감할 수 있습니다.</p></div>
+    </section>
+
+    <section style="margin-top:36px;">
+      <h2 style="font-size:1.3rem;margin-bottom:8px;">함께 쓰면 수익·절세 효과가 커지는 계산기</h2>
+      <div class="related-grid"><a class="tool-card" href="../../tools/kr-freelancer-net-income-calculator/"><span class="badge">세무·금융 (국내 고단가 CPC)</span><h3>프리랜서·1인 사업자 실수령액 &amp; 종합소득세·건보료 통합 계산기</h3><p>3.3% 원천징수 후 실제 통장에 남는 순수익, 단순/기준경비율 종소세, 지역가입자 건강보험료까지 3초 만에 계산하세요....</p></a><a class="tool-card" href="../../tools/kr-us-stock-tax-dividend-calculator/"><span class="badge">재테크·투자 (국내 고단가 금융 CPC)</span><h3>미국주식 양도소득세(250만 원 공제) &amp; 배당 재투자 복리 계산기</h3><p>해외주식 매도 차익에 대한 22% 양도세 계산과 손익통산 절세액, 배당금 세후 복리 성장치를 한 번에 시뮬레이션하세요....</p></a><a class="tool-card" href="../../tools/saas-ltv-cac-runway-simulator/"><span class="badge">스타트업·SaaS 재무 (글로벌 B2B 고마진)</span><h3>SaaS 구독 서비스 수익성(LTV·CAC·이탈률·손익분기) 시뮬레이터</h3><p>구독 단가(ARPU), 월간 해지율(Churn), 고객획득비용(CAC)으로 SaaS 생존 지표와 12개월 예상 MRR을 분석합니다....</p></a></div>
+    </section>
+
+    <footer>
+      <p>© 2026 Smart Calc & Pro Toolkit Hub · 본 계산 결과는 참고용 시뮬레이션이며 법적·세무적 최종 자문을 대체하지 않습니다.</p>
+    </footer>
+  </div>
+
+  <script>
+    const INPUT_IDS = ["daily_reqs", "input_tokens", "output_tokens", "cache_hit"];
+    function compute(v) {
+      
+            const monthlyReqs = v.daily_reqs * 30;
+            const inPricePerM = 2.50;
+            const outPricePerM = 10.00;
+            const cacheDiscount = 0.75;
+            const rawInputCost = (monthlyReqs * v.input_tokens / 1000000) * inPricePerM;
+            const cachedInputCost = rawInputCost * (1 - (v.cache_hit / 100) * cacheDiscount);
+            const outputCost = (monthlyReqs * v.output_tokens / 1000000) * outPricePerM;
+            const totalUsd = cachedInputCost + outputCost;
+            const savedUsd = rawInputCost - cachedInputCost;
+            const krwRate = 1400;
+            return {
+                primary_label: "월간 예상 AI API 총 청구 비용",
+                primary_value: "$" + totalUsd.toFixed(2) + " (약 " + Math.round(totalUsd * krwRate).toLocaleString() + "원)",
+                metrics: [
+                    { label: "프롬프트 캐싱 월간 절감액", value: "$" + savedUsd.toFixed(2) + " 절약" },
+                    { label: "월간 총 처리 토큰량", value: ((monthlyReqs * (v.input_tokens + v.output_tokens)) / 1000000).toFixed(1) + "M 토큰" },
+                    { label: "요청 1,000건당 평균 단가", value: "$" + ((totalUsd / monthlyReqs) * 1000).toFixed(3) },
+                    { label: "연간 환산 인프라 예산", value: "$" + (totalUsd * 12).toFixed(0) + " / 년" }
+                ]
+            };
+        
+    }
+    function refresh() {
+      const vals = {};
+      for (const id of INPUT_IDS) {
+        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
+      }
+      const out = compute(vals);
+      document.getElementById('res_primary_label').textContent = out.primary_label;
+      document.getElementById('res_primary_val').textContent = out.primary_value;
+      const box = document.getElementById('res_metrics');
+      box.innerHTML = out.metrics.map(m =>
+        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
+      ).join('');
+    }
+    for (const id of INPUT_IDS) {
+      const numEl = document.getElementById('num_' + id);
+      const rngEl = document.getElementById('rng_' + id);
+      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
+      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+    }
+    refresh();
+  </script>
+</body>
+</html>
