@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フリーランス適正時給・月額準委任（リテイナー）単価逆算シミュレーター | SmartCalc Pro Labs</title>
+  <meta name="description" content="目標手取り年収・経費・休日数・実稼働時間から、赤字にならない最低請求時給と月額稼働単価を自動算出します。">
+  <meta name="keywords" content="フリーランス 時給 計算, 業務委託 単価 シミュレーター, 個人事業主 手取り 逆算">
+  <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-freelance-hourly-rate-calculator/">
+  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelance-hourly-rate-retainer-calculator/"> <link rel="alternate" hreflang="ja" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-freelance-hourly-rate-calculator/"> <link rel="alternate" hreflang="es" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/es-calculadora-tarifa-hora-freelance/">
+  <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "フリーランス適正時給・月額準委任（リテイナー）単価逆算シミュレーター", "inLanguage": "ja", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-freelance-hourly-rate-calculator/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "会社員時代の時給換算と同じ単価で受けると失敗するのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "営業・見積・経理などの非請求時間が週の約3〜4割を占めるうえ、国民健康保険・国民年金・有給休暇分を自分で賄う必要があるためです。"}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../../ja/index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
+      <div class="lang-pills">
+        <a class="lang-pill" href="../../tools/en-freelance-hourly-rate-retainer-calculator/">🇺🇸 EN</a><a class="lang-pill active" href="../../tools/ja-freelance-hourly-rate-calculator/">🇯🇵 日本語</a><a class="lang-pill" href="../../tools/es-calculadora-tarifa-hora-freelance/">🇪🇸 ES</a>
+        <a class="lang-pill" href="../../ja/index.html">すべての計算ツールを見る →</a>
+      </div>
+    </header>
+
+    <span class="badge">フリーランス・単価設計</span>
+    <h1>フリーランス適正時給・月額準委任（リテイナー）単価逆算シミュレーター</h1>
+    <p class="subtitle">目標手取り年収・経費・休日数・実稼働時間から、赤字にならない最低請求時給と月額稼働単価を自動算出します。</p>
+
+    <div class="calc-grid">
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 条件・パラメータ入力</h2>
+        
+            <div class="field">
+              <label for="num_target_income"><span>目標年間手取り額 (万円)</span></label>
+              <input type="number" id="num_target_income" value="700" min="200" max="5000" step="50">
+              <input type="range" id="rng_target_income" value="700" min="200" max="5000" step="50">
+            </div>
+            
+            <div class="field">
+              <label for="num_annual_overhead"><span>年間経費・ツール・国保年金目安 (万円)</span></label>
+              <input type="number" id="num_annual_overhead" value="160" min="20" max="1500" step="10">
+              <input type="range" id="rng_annual_overhead" value="160" min="20" max="1500" step="10">
+            </div>
+            
+            <div class="field">
+              <label for="num_weeks_off"><span>年間休暇・祝日週数 (週)</span></label>
+              <input type="number" id="num_weeks_off" value="6" min="0" max="20" step="1">
+              <input type="range" id="rng_weeks_off" value="6" min="0" max="20" step="1">
+            </div>
+            
+            <div class="field">
+              <label for="num_billable_hrs"><span>週あたりの実請求可能時間 (時間)</span></label>
+              <input type="number" id="num_billable_hrs" value="25" min="5" max="50" step="1">
+              <input type="range" id="rng_billable_hrs" value="25" min="5" max="50" step="1">
+            </div>
+            
+      </section>
+
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ リアルタイム試算結果</h2>
+        <div class="result-hero">
+          <div class="lbl" id="res_primary_label">計算中...</div>
+          <div class="val" id="res_primary_val">-</div>
+        </div>
+        <div class="metrics-list" id="res_metrics"></div>
+      </section>
+    </div>
+
+    <div class="cta-box" id="pro-pack">
+      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 実務のスプレッドシート作成時間を90%削減するプロ用パック</div>
+      <h2 style="font-size:1.25rem;color:#fff;">フリーランス・業務委託 単価逆算＆見積シミュレーションProキット</h2>
+      <p style="color:#cbd5e1;font-size:0.94rem;">オフライン単価設計ダッシュボード、稼働パターン別比較CSVシート、Python計算CLI、単価交渉チェックリスト</p>
+      <a class="btn-cta" href="https://edgepower.gumroad.com/l/zuvasq" target="_blank" rel="noopener">
+        単価設計＆見積Proキットを入手する ($15 / 約¥2,200)
+      </a>
+    </div>
+
+    <div class="aff-box">
+      <div>
+        <strong style="color:#fff;">💡 おすすめ実務ツール:</strong>
+        <span style="color:var(--muted);margin-left:6px;">フリーランス向け請求書自動発行＆報酬即日払いサービス</span>
+      </div>
+      <a href="https://edgepower.gumroad.com/l/zuvasq" target="_blank" rel="noopener sponsored">詳細を見る →</a>
+    </div>
+
+    <div class="ad-slot-placeholder" aria-hidden="true">ビジネス・FinOps スポンサー枠</div>
+
+    <section style="margin-top:32px;">
+      <h2 style="font-size:1.3rem;margin-bottom:14px;">よくある質問 (FAQ)</h2>
+      <div class="faq-item"><h3>Q. 会社員時代の時給換算と同じ単価で受けると失敗するのはなぜですか？</h3><p style="color:var(--muted)">営業・見積・経理などの非請求時間が週の約3〜4割を占めるうえ、国民健康保険・国民年金・有給休暇分を自分で賄う必要があるためです。</p></div>
+    </section>
+
+    <section style="margin-top:36px;"><h2 style="font-size:1.3rem;margin-bottom:8px;">あわせて使える収益・コスト最適化シミュレーター</h2><div class="related-grid"><a class="tool-card" href="../../tools/ja-llm-api-token-cost-calculator/"><span class="badge">AI・クラウドFinOps</span><h3>生成AI・LLM APIトークン料金＆プロンプトキャッシュ削減額シミュレーター</h3><p>1日のAPIリクエスト数・入出力トークン数・キャッシュヒット率から、月額APIコストと削減額を瞬時に試算します。...</p></a></div></section>
+
+    <footer>
+      <p>© 2026 SmartCalc Pro Labs · 本ツールの試算結果は参考値であり、税務・法務上の公式な助言に代わるものではありません。</p>
+    </footer>
+  </div>
+
+  <script>
+    const INPUT_IDS = ["target_income", "annual_overhead", "weeks_off", "billable_hrs"];
+    function compute(v) {
+      
+            const grossMan = (v.target_income * 1.22) + v.annual_overhead;
+            const totalHrs = Math.max(1, (52 - v.weeks_off) * v.billable_hrs);
+            const hourlyYen = Math.ceil((grossMan * 10000) / totalHrs / 100) * 100;
+            return {
+                primary_label: "必要な最低請求時給（税抜目安）",
+                primary_value: "¥" + hourlyYen.toLocaleString() + " / 時間",
+                metrics: [
+                    { label: "必要な年間売上総額", value: "約 " + Math.round(grossMan).toLocaleString() + " 万円" },
+                    { label: "年間実稼働（請求可能）時間", value: totalHrs.toLocaleString() + " 時間 / 年" },
+                    { label: "月80時間稼働時の推奨月額単価", value: "¥" + Math.round(hourlyYen * 80 * 0.95).toLocaleString() + " / 月" },
+                    { label: "1週間スポット案件見積目安", value: "¥" + Math.round(hourlyYen * v.billable_hrs * 1.15).toLocaleString() }
+                ]
+            };
+        
+    }
+    function refresh() {
+      const vals = {};
+      for (const id of INPUT_IDS) {
+        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
+      }
+      const out = compute(vals);
+      document.getElementById('res_primary_label').textContent = out.primary_label;
+      document.getElementById('res_primary_val').textContent = out.primary_value;
+      const box = document.getElementById('res_metrics');
+      box.innerHTML = out.metrics.map(m =>
+        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
+      ).join('');
+    }
+    for (const id of INPUT_IDS) {
+      const numEl = document.getElementById('num_' + id);
+      const rngEl = document.getElementById('rng_' + id);
+      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
+      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+    }
+    refresh();
+  </script>
+</body>
+</html>

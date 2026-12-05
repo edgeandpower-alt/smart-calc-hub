@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>쇼핑몰 손익분기 ROAS &amp; 광고 마진율·최대 허용 전환당비용(CPA) 계산기 | SmartCalc Pro Labs</title>
+  <meta name="description" content="객단가, 원가율, 마켓 수수료, 광고비를 넣으면 적자 안 나는 최소 손익분기 ROAS와 월 순수익을 3초 만에 계산합니다.">
+  <meta name="keywords" content="손익분기 ROAS 계산기, 쇼핑몰 마진 계산기, 광고비 순수익 계산, CPA 손익분기점">
+  <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/kr-ecommerce-roas-margin-calculator/">
+  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-ecommerce-roas-breakeven-cpa-calculator/"> <link rel="alternate" hreflang="ko" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/kr-ecommerce-roas-margin-calculator/">
+  <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "쇼핑몰 손익분기 ROAS & 광고 마진율·최대 허용 전환당비용(CPA) 계산기", "inLanguage": "ko", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/kr-ecommerce-roas-margin-calculator/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ROAS가 300%가 넘는데 왜 통장에 남는 돈이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "원가·택배비·오픈마켓 수수료 합계가 70%라면 공헌이익률이 30%이므로 최소 ROAS 333%를 넘겨야 비로소 순이익이 발생하기 때문입니다."}}, {"@type": "Question", "name": "부가세(VAT)까지 고려하려면 어떻게 잡아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "과세 상품의 경우 매출원가 비율에 약 4~6%p의 실효 부가세 부담분을 더해 보수적으로 손익분기 ROAS를 산출하는 것이 안전합니다."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../../ko/index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
+      <div class="lang-pills">
+        <a class="lang-pill" href="../../tools/en-ecommerce-roas-breakeven-cpa-calculator/">🇺🇸 EN</a><a class="lang-pill active" href="../../tools/kr-ecommerce-roas-margin-calculator/">🇰🇷 한국어</a>
+        <a class="lang-pill" href="../../ko/index.html">전체 계산기 보기 →</a>
+      </div>
+    </header>
+
+    <span class="badge">쇼핑몰·광고 손익분기 계산</span>
+    <h1>쇼핑몰 손익분기 ROAS &amp; 광고 마진율·최대 허용 전환당비용(CPA) 계산기</h1>
+    <p class="subtitle">객단가, 원가율, 마켓 수수료, 광고비를 넣으면 적자 안 나는 최소 손익분기 ROAS와 월 순수익을 3초 만에 계산합니다.</p>
+
+    <div class="calc-grid">
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 조건 입력</h2>
+        
+            <div class="field">
+              <label for="num_aov"><span>평균 객단가 / 판매가 (원)</span></label>
+              <input type="number" id="num_aov" value="45000" min="3000" max="2000000" step="1000">
+              <input type="range" id="rng_aov" value="45000" min="3000" max="2000000" step="1000">
+            </div>
+            
+            <div class="field">
+              <label for="num_cogs_pct"><span>매출원가 + 택배비 비율 (%)</span></label>
+              <input type="number" id="num_cogs_pct" value="42" min="5" max="85" step="1">
+              <input type="range" id="rng_cogs_pct" value="42" min="5" max="85" step="1">
+            </div>
+            
+            <div class="field">
+              <label for="num_ad_spend"><span>월간 총 광고비 지출 (만원)</span></label>
+              <input type="number" id="num_ad_spend" value="300" min="10" max="50000" step="10">
+              <input type="range" id="rng_ad_spend" value="300" min="10" max="50000" step="10">
+            </div>
+            
+            <div class="field">
+              <label for="num_actual_roas"><span>현재 광고 ROAS (%)</span></label>
+              <input type="number" id="num_actual_roas" value="320" min="50" max="1500" step="10">
+              <input type="range" id="rng_actual_roas" value="320" min="50" max="1500" step="10">
+            </div>
+            
+      </section>
+
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ 실시간 시뮬레이션 결과</h2>
+        <div class="result-hero">
+          <div class="lbl" id="res_primary_label">계산 중...</div>
+          <div class="val" id="res_primary_val">-</div>
+        </div>
+        <div class="metrics-list" id="res_metrics"></div>
+      </section>
+    </div>
+
+    <div class="cta-box" id="pro-pack">
+      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 실무 엑셀 작업 시간을 90% 줄여주는 전문가용 자동화 패키지</div>
+      <h2 style="font-size:1.25rem;color:#fff;">[즉시발송] 쇼핑몰 상품별 마진율 &amp; 손익분기 ROAS·광고예산 자동 시트 Pro</h2>
+      <p style="color:#cbd5e1;font-size:0.94rem;">오프라인 광고 마진 대시보드 + 다품종 SKU 마진표(.csv) + 파이썬 시뮬레이터 + 광고 증액 체크리스트</p>
+      <a class="btn-cta" href="https://edgepower.gumroad.com/l/ctmqtn" target="_blank" rel="noopener">
+        쇼핑몰 마진·손익분기 ROAS 시트 패키지 받기 (15,900원)
+      </a>
+    </div>
+
+    <div class="aff-box">
+      <div>
+        <strong style="color:#fff;">💡 추천 실무 리소스:</strong>
+        <span style="color:var(--muted);margin-left:6px;">셀러 전용 최저가 택배 &amp; 정산 빠른 결제 솔루션</span>
+      </div>
+      <a href="https://edgepower.gumroad.com/l/ctmqtn" target="_blank" rel="noopener sponsored">자세히 보기 →</a>
+    </div>
+
+    <div class="ad-slot-placeholder" aria-hidden="true">맞춤형 금융·비즈니스 스폰서 영역</div>
+
+    <section style="margin-top:32px;">
+      <h2 style="font-size:1.3rem;margin-bottom:14px;">자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item"><h3>Q. ROAS가 300%가 넘는데 왜 통장에 남는 돈이 없나요?</h3><p style="color:var(--muted)">원가·택배비·오픈마켓 수수료 합계가 70%라면 공헌이익률이 30%이므로 최소 ROAS 333%를 넘겨야 비로소 순이익이 발생하기 때문입니다.</p></div><div class="faq-item"><h3>Q. 부가세(VAT)까지 고려하려면 어떻게 잡아야 하나요?</h3><p style="color:var(--muted)">과세 상품의 경우 매출원가 비율에 약 4~6%p의 실효 부가세 부담분을 더해 보수적으로 손익분기 ROAS를 산출하는 것이 안전합니다.</p></div>
+    </section>
+
+    <section style="margin-top:36px;"><h2 style="font-size:1.3rem;margin-bottom:8px;">함께 활용하면 좋은 수익·절세 계산기</h2><div class="related-grid"><a class="tool-card" href="../../tools/kr-freelancer-net-income-calculator/"><span class="badge">국내 세무·프리랜서 절세</span><h3>프리랜서·1인 사업자 실수령액 &amp; 3.3% 종합소득세·건보료 계산기</h3><p>3.3% 원천징수 후 통장에 남는 월 실수령액, 5월 종소세 환급/추가납부액, 지역가입자 건강보험료를 3초 만에 계산하세요....</p></a><a class="tool-card" href="../../tools/kr-us-stock-tax-dividend-calculator/"><span class="badge">국내 재테크·해외주식 절세</span><h3>미국주식 양도소득세(250만 원 공제) &amp; 세후 배당금 계산기</h3><p>해외주식 매도 차익 22% 양도세와 연말 손익통산 절세액, 15.4% 배당소득세 차감 후 월배당 현금흐름을 계산하세요....</p></a></div></section>
+
+    <footer>
+      <p>© 2026 SmartCalc Pro Labs · 본 계산 결과는 참고용 시뮬레이션이며 법적·세무적 최종 자문을 대체하지 않습니다.</p>
+    </footer>
+  </div>
+
+  <script>
+    const INPUT_IDS = ["aov", "cogs_pct", "ad_spend", "actual_roas"];
+    function compute(v) {
+      
+            const feePct = 5.5;
+            const marginRate = Math.max(1, 100 - v.cogs_pct - feePct) / 100;
+            const beRoasPct = (1 / marginRate) * 100;
+            const maxCpa = v.aov * marginRate;
+            const spend = v.ad_spend * 10000;
+            const rev = spend * (v.actual_roas / 100);
+            const net = (rev * marginRate) - spend;
+            return {
+                primary_label: "적자 면하는 최소 손익분기 ROAS",
+                primary_value: Math.round(beRoasPct) + "% (최대 허용 CPA: " + Math.round(maxCpa).toLocaleString() + "원)",
+                metrics: [
+                    { label: "월간 광고 전환 매출액", value: Math.round(rev).toLocaleString() + " 원" },
+                    { label: "원가·수수료·광고비 차감 순수익", value: (net >= 0 ? "+" : "") + Math.round(net).toLocaleString() + " 원" },
+                    { label: "주문 1건당 공헌이익(마진)", value: Math.round(maxCpa).toLocaleString() + " 원 (" + (marginRate*100).toFixed(1) + "%)" },
+                    { label: "캠페인 수익 판정", value: v.actual_roas >= beRoasPct ? "흑자 증액 가능 구간" : "적자 주의 구간" }
+                ]
+            };
+        
+    }
+    function refresh() {
+      const vals = {};
+      for (const id of INPUT_IDS) {
+        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
+      }
+      const out = compute(vals);
+      document.getElementById('res_primary_label').textContent = out.primary_label;
+      document.getElementById('res_primary_val').textContent = out.primary_value;
+      const box = document.getElementById('res_metrics');
+      box.innerHTML = out.metrics.map(m =>
+        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
+      ).join('');
+    }
+    for (const id of INPUT_IDS) {
+      const numEl = document.getElementById('num_' + id);
+      const rngEl = document.getElementById('rng_' + id);
+      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
+      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+    }
+    refresh();
+  </script>
+</body>
+</html>

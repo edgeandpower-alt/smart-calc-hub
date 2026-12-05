@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Tarifa por Hora e Ingreso Mensual para Freelancers | SmartCalc Pro Labs</title>
+  <meta name="description" content="Calcula tu tarifa mínima rentable por hora y precio de iguala mensual según tus gastos, impuestos, vacaciones y horas facturables.">
+  <meta name="keywords" content="calculadora tarifa por hora freelance, cuanto cobrar como freelancer, precio iguala mensual consultor">
+  <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/es-calculadora-tarifa-hora-freelance/">
+  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelance-hourly-rate-retainer-calculator/"> <link rel="alternate" hreflang="ja" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-freelance-hourly-rate-calculator/"> <link rel="alternate" hreflang="es" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/es-calculadora-tarifa-hora-freelance/">
+  <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Calculadora de Tarifa por Hora e Ingreso Mensual para Freelancers", "inLanguage": "es", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/es-calculadora-tarifa-hora-freelance/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué no debo calcular mi tarifa sobre 40 horas semanales?", "acceptedAnswer": {"@type": "Answer", "text": "Alrededor del 35% al 40% del tiempo de un profesional independiente se invierte en ventas, propuestas, administración y aprendizaje no facturable."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../../es/index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
+      <div class="lang-pills">
+        <a class="lang-pill" href="../../tools/en-freelance-hourly-rate-retainer-calculator/">🇺🇸 EN</a><a class="lang-pill" href="../../tools/ja-freelance-hourly-rate-calculator/">🇯🇵 日本語</a><a class="lang-pill active" href="../../tools/es-calculadora-tarifa-hora-freelance/">🇪🇸 ES</a>
+        <a class="lang-pill" href="../../es/index.html">Ver todas las calculadoras →</a>
+      </div>
+    </header>
+
+    <span class="badge">Finanzas para Freelancers</span>
+    <h1>Calculadora de Tarifa por Hora e Ingreso Mensual para Freelancers</h1>
+    <p class="subtitle">Calcula tu tarifa mínima rentable por hora y precio de iguala mensual según tus gastos, impuestos, vacaciones y horas facturables.</p>
+
+    <div class="calc-grid">
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Parámetros de Entrada</h2>
+        
+            <div class="field">
+              <label for="num_target_income"><span>Ingreso Neto Anual Deseado ($ USD)</span></label>
+              <input type="number" id="num_target_income" value="48000" min="6000" max="300000" step="2000">
+              <input type="range" id="rng_target_income" value="48000" min="6000" max="300000" step="2000">
+            </div>
+            
+            <div class="field">
+              <label for="num_annual_overhead"><span>Gastos Anuales de Software y Equipo ($)</span></label>
+              <input type="number" id="num_annual_overhead" value="4500" min="500" max="60000" step="500">
+              <input type="range" id="rng_annual_overhead" value="4500" min="500" max="60000" step="500">
+            </div>
+            
+            <div class="field">
+              <label for="num_weeks_off"><span>Semanas de Vacaciones y Festivos / Año</span></label>
+              <input type="number" id="num_weeks_off" value="4" min="0" max="16" step="1">
+              <input type="range" id="rng_weeks_off" value="4" min="0" max="16" step="1">
+            </div>
+            
+            <div class="field">
+              <label for="num_billable_hrs"><span>Horas Facturables Reales por Semana</span></label>
+              <input type="number" id="num_billable_hrs" value="25" min="5" max="50" step="1">
+              <input type="range" id="rng_billable_hrs" value="25" min="5" max="50" step="1">
+            </div>
+            
+      </section>
+
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Resultados en Tiempo Real</h2>
+        <div class="result-hero">
+          <div class="lbl" id="res_primary_label">Calculando...</div>
+          <div class="val" id="res_primary_val">-</div>
+        </div>
+        <div class="metrics-list" id="res_metrics"></div>
+      </section>
+    </div>
+
+    <div class="cta-box" id="pro-pack">
+      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 AHORRA EL 90% DEL TRABAJO EN EXCEL — DESCARGA INMEDIATA</div>
+      <h2 style="font-size:1.25rem;color:#fff;">Kit Pro de Tarifas Freelance, Propuestas de Iguala y Rentabilidad</h2>
+      <p style="color:#cbd5e1;font-size:0.94rem;">Panel interactivo sin conexión, plantilla Excel/CSV de presupuestos, simulador CLI en Python y guía para negociar tarifas.</p>
+      <a class="btn-cta" href="https://edgepower.gumroad.com/l/zuvasq" target="_blank" rel="noopener">
+        Descargar Kit Pro de Tarifas Freelance ($12 USD)
+      </a>
+    </div>
+
+    <div class="aff-box">
+      <div>
+        <strong style="color:#fff;">💡 Recurso Recomendado:</strong>
+        <span style="color:var(--muted);margin-left:6px;">Cobros Internacionales en USD para Freelancers con Mínima Comisión</span>
+      </div>
+      <a href="https://edgepower.gumroad.com/l/zuvasq" target="_blank" rel="noopener sponsored">Más información →</a>
+    </div>
+
+    <div class="ad-slot-placeholder" aria-hidden="true">Espacio Patrocinado de Finanzas y SaaS</div>
+
+    <section style="margin-top:32px;">
+      <h2 style="font-size:1.3rem;margin-bottom:14px;">Preguntas Frecuentes (FAQ)</h2>
+      <div class="faq-item"><h3>Q. ¿Por qué no debo calcular mi tarifa sobre 40 horas semanales?</h3><p style="color:var(--muted)">Alrededor del 35% al 40% del tiempo de un profesional independiente se invierte en ventas, propuestas, administración y aprendizaje no facturable.</p></div>
+    </section>
+
+    <section style="margin-top:36px;"><h2 style="font-size:1.3rem;margin-bottom:8px;">Calculadoras y Simuladores Relacionados</h2><div class="related-grid"><a class="tool-card" href="../../tools/es-calculadora-costos-api-llm/"><span class="badge">IA y FinOps en la Nube</span><h3>Calculadora de Costos de API LLM y Ahorro de Caché de Prompts</h3><p>Calcula al instante tu factura mensual de tokens OpenAI/Claude/Gemini y cuá...</p></a></div></section>
+
+    <footer>
+      <p>© 2026 SmartCalc Pro Labs · Resultados con fines informativos y de simulación; no constituyen asesoría fiscal o legal.</p>
+    </footer>
+  </div>
+
+  <script>
+    const INPUT_IDS = ["target_income", "annual_overhead", "weeks_off", "billable_hrs"];
+    function compute(v) {
+      
+            const grossNeeded = (v.target_income * 1.25) + v.annual_overhead;
+            const totalHrs = Math.max(1, (52 - v.weeks_off) * v.billable_hrs);
+            const minHourly = grossNeeded / totalHrs;
+            return {
+                primary_label: "Tarifa Mínima Rentable por Hora",
+                primary_value: "$" + Math.ceil(minHourly) + " USD / hora",
+                metrics: [
+                    { label: "Facturación Bruta Anual Necesaria", value: "$" + Math.round(grossNeeded).toLocaleString() + " USD" },
+                    { label: "Horas Facturables al Año", value: totalHrs.toLocaleString() + " horas" },
+                    { label: "Iguala Mensual Sugerida (20h/mes)", value: "$" + Math.round(minHourly * 20 * 0.92).toLocaleString() + " USD / mes" },
+                    { label: "Proyecto Sprint de 1 Semana", value: "$" + Math.round(minHourly * v.billable_hrs * 1.15).toLocaleString() + " USD" }
+                ]
+            };
+        
+    }
+    function refresh() {
+      const vals = {};
+      for (const id of INPUT_IDS) {
+        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
+      }
+      const out = compute(vals);
+      document.getElementById('res_primary_label').textContent = out.primary_label;
+      document.getElementById('res_primary_val').textContent = out.primary_value;
+      const box = document.getElementById('res_metrics');
+      box.innerHTML = out.metrics.map(m =>
+        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
+      ).join('');
+    }
+    for (const id of INPUT_IDS) {
+      const numEl = document.getElementById('num_' + id);
+      const rngEl = document.getElementById('rng_' + id);
+      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
+      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+    }
+    refresh();
+  </script>
+</body>
+</html>

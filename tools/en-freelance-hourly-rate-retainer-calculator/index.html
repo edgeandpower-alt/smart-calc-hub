@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Minimum Billable Hourly Rate &amp; Monthly Retainer Calculator | SmartCalc Pro Labs</title>
+  <meta name="description" content="Reverse-engineer your required hourly rate and client retainer pricing from your target net income, PTO days, and non-billable hours.">
+  <meta name="keywords" content="freelance hourly rate calculator, consulting retainer pricing tool, billable hours calculator, agency rate estimator">
+  <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelance-hourly-rate-retainer-calculator/">
+  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelance-hourly-rate-retainer-calculator/"> <link rel="alternate" hreflang="ja" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-freelance-hourly-rate-calculator/"> <link rel="alternate" hreflang="es" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/es-calculadora-tarifa-hora-freelance/">
+  <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Freelance Minimum Billable Hourly Rate & Monthly Retainer Calculator", "inLanguage": "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelance-hourly-rate-retainer-calculator/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can't I divide my target salary by 2,080 hours (40 hrs x 52 weeks)?", "acceptedAnswer": {"@type": "Answer", "text": "Independent consultants spend 35%–45% of their week on sales, proposals, invoicing, and admin, plus pay self-employment taxes, health insurance, and unpaid PTO."}}, {"@type": "Question", "name": "How do I transition hourly clients onto monthly retainers?", "acceptedAnswer": {"@type": "Answer", "text": "Offer a guaranteed monthly response SLA and a 5–8% predictability discount on a 20-hour block paid upfront on the 1st of each month."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../../index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
+      <div class="lang-pills">
+        <a class="lang-pill active" href="../../tools/en-freelance-hourly-rate-retainer-calculator/">🇺🇸 EN</a><a class="lang-pill" href="../../tools/ja-freelance-hourly-rate-calculator/">🇯🇵 日本語</a><a class="lang-pill" href="../../tools/es-calculadora-tarifa-hora-freelance/">🇪🇸 ES</a>
+        <a class="lang-pill" href="../../index.html">All Calculators →</a>
+      </div>
+    </header>
+
+    <span class="badge">Freelance &amp; Agency Pricing</span>
+    <h1>Freelance Minimum Billable Hourly Rate &amp; Monthly Retainer Calculator</h1>
+    <p class="subtitle">Reverse-engineer your required hourly rate and client retainer pricing from your target net income, PTO days, and non-billable hours.</p>
+
+    <div class="calc-grid">
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2>
+        
+            <div class="field">
+              <label for="num_target_income"><span>Desired Annual Net Income ($)</span></label>
+              <input type="number" id="num_target_income" value="110000" min="20000" max="500000" step="5000">
+              <input type="range" id="rng_target_income" value="110000" min="20000" max="500000" step="5000">
+            </div>
+            
+            <div class="field">
+              <label for="num_annual_overhead"><span>Annual Software, Health &amp; Overhead ($)</span></label>
+              <input type="number" id="num_annual_overhead" value="14000" min="1000" max="150000" step="1000">
+              <input type="range" id="rng_annual_overhead" value="14000" min="1000" max="150000" step="1000">
+            </div>
+            
+            <div class="field">
+              <label for="num_weeks_off"><span>Vacation, Sick &amp; Holiday Weeks / Year</span></label>
+              <input type="number" id="num_weeks_off" value="5" min="0" max="20" step="1">
+              <input type="range" id="rng_weeks_off" value="5" min="0" max="20" step="1">
+            </div>
+            
+            <div class="field">
+              <label for="num_billable_hrs"><span>True Billable Hours per Week</span></label>
+              <input type="number" id="num_billable_hrs" value="24" min="5" max="50" step="1">
+              <input type="range" id="rng_billable_hrs" value="24" min="5" max="50" step="1">
+            </div>
+            
+      </section>
+
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
+        <div class="result-hero">
+          <div class="lbl" id="res_primary_label">Calculating...</div>
+          <div class="val" id="res_primary_val">-</div>
+        </div>
+        <div class="metrics-list" id="res_metrics"></div>
+      </section>
+    </div>
+
+    <div class="cta-box" id="pro-pack">
+      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
+      <h2 style="font-size:1.25rem;color:#fff;">Consultant &amp; Agency Pricing, Retainer Proposal &amp; Scope Guardrail Kit</h2>
+      <p style="color:#cbd5e1;font-size:0.94rem;">Offline rate-modeling dashboard, project/retainer pricing matrix (.csv), Python rate simulator CLI, and scope-creep protection guide.</p>
+      <a class="btn-cta" href="https://edgepower.gumroad.com/l/zuvasq" target="_blank" rel="noopener">
+        Download Consultant Pricing &amp; Retainer Kit ($15)
+      </a>
+    </div>
+
+    <div class="aff-box">
+      <div>
+        <strong style="color:#fff;">💡 Recommended Tool:</strong>
+        <span style="color:var(--muted);margin-left:6px;">Global Client Invoicing &amp; Instant USD/EUR Payouts</span>
+      </div>
+      <a href="https://edgepower.gumroad.com/l/zuvasq" target="_blank" rel="noopener sponsored">Learn More →</a>
+    </div>
+
+    <div class="ad-slot-placeholder" aria-hidden="true">Sponsored Business &amp; FinOps Partner Slot</div>
+
+    <section style="margin-top:32px;">
+      <h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-item"><h3>Q. Why can&#x27;t I divide my target salary by 2,080 hours (40 hrs x 52 weeks)?</h3><p style="color:var(--muted)">Independent consultants spend 35%–45% of their week on sales, proposals, invoicing, and admin, plus pay self-employment taxes, health insurance, and unpaid PTO.</p></div><div class="faq-item"><h3>Q. How do I transition hourly clients onto monthly retainers?</h3><p style="color:var(--muted)">Offer a guaranteed monthly response SLA and a 5–8% predictability discount on a 20-hour block paid upfront on the 1st of each month.</p></div>
+    </section>
+
+    <section style="margin-top:36px;"><h2 style="font-size:1.3rem;margin-bottom:8px;">Related Calculators &amp; Financial Simulators</h2><div class="related-grid"><a class="tool-card" href="../../tools/en-llm-api-token-cost-calculator/"><span class="badge">AI &amp; Cloud FinOps</span><h3>LLM API Token Cost &amp; Prompt Caching Savings Calculator</h3><p>Estimate monthly OpenAI/Claude/Gemini API bills, token throughput, and exac...</p></a><a class="tool-card" href="../../tools/en-saas-ltv-cac-runway-simulator/"><span class="badge">SaaS &amp; Startup Finance</span><h3>SaaS LTV:CAC, Churn &amp; 12-Month MRR Growth Simulator</h3><p>Model customer lifetime value (LTV), CAC payback months, churn sensitivity,...</p></a><a class="tool-card" href="../../tools/en-freelancer-self-employment-tax-calculator/"><span class="badge">Freelance &amp; Solopreneur Finance</span><h3>Freelancer &amp; Solopreneur Net Take-Home Pay &amp; Quarterly Tax Estimator</h3><p>Calculate true net monthly take-home pay after business expenses, self-empl...</p></a><a class="tool-card" href="../../tools/en-capital-gains-dividend-compounding-calculator/"><span class="badge">Investing &amp; Wealth Tools</span><h3>Capital Gains Tax-Loss Harvesting &amp; Net Dividend Cashflow Calculator</h3><p>Simulate net capital gains tax after loss harvesting offsets and calculate ...</p></a><a class="tool-card" href="../../tools/en-ecommerce-roas-breakeven-cpa-calculator/"><span class="badge">E-Commerce &amp; Paid Ads</span><h3>E-Commerce Break-Even ROAS &amp; Target CPA Profit Calculator</h3><p>Calculate your exact break-even ROAS, maximum allowable CPA, and net ad pro...</p></a></div></section>
+
+    <footer>
+      <p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p>
+    </footer>
+  </div>
+
+  <script>
+    const INPUT_IDS = ["target_income", "annual_overhead", "weeks_off", "billable_hrs"];
+    function compute(v) {
+      
+            const taxMultiplier = 1.32;
+            const grossNeeded = (v.target_income * taxMultiplier) + v.annual_overhead;
+            const workWeeks = Math.max(1, 52 - v.weeks_off);
+            const totalBillableHours = workWeeks * v.billable_hrs;
+            const minHourly = grossNeeded / totalBillableHours;
+            const retainer20h = minHourly * 20 * 0.92;
+            return {
+                primary_label: "Minimum Sustainable Billable Hourly Rate",
+                primary_value: "$" + Math.ceil(minHourly) + " / hour",
+                metrics: [
+                    { label: "Gross Annual Revenue Required", value: "$" + Math.round(grossNeeded).toLocaleString() },
+                    { label: "True Annual Billable Hours", value: totalBillableHours.toLocaleString() + " hrs / yr" },
+                    { label: "Suggested 20-Hr Monthly Client Retainer", value: "$" + Math.round(retainer20h).toLocaleString() + " / mo" },
+                    { label: "Suggested 1-Week Sprint Project Fee", value: "$" + Math.round(minHourly * v.billable_hrs * 1.15).toLocaleString() }
+                ]
+            };
+        
+    }
+    function refresh() {
+      const vals = {};
+      for (const id of INPUT_IDS) {
+        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
+      }
+      const out = compute(vals);
+      document.getElementById('res_primary_label').textContent = out.primary_label;
+      document.getElementById('res_primary_val').textContent = out.primary_value;
+      const box = document.getElementById('res_metrics');
+      box.innerHTML = out.metrics.map(m =>
+        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
+      ).join('');
+    }
+    for (const id of INPUT_IDS) {
+      const numEl = document.getElementById('num_' + id);
+      const rngEl = document.getElementById('rng_' + id);
+      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
+      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+    }
+    refresh();
+  </script>
+</body>
+</html>
