@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Costos de API LLM y Ahorro de Caché de Prompts | SmartCalc Pro Labs</title>
+  <meta name="description" content="Calcula al instante tu factura mensual de tokens OpenAI/Claude/Gemini y cuánto ahorras activando el caché de prompts.">
+  <meta name="keywords" content="calculadora costos API OpenAI, precio tokens LLM, ahorro cache prompts IA, presupuesto SaaS IA">
+  <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/es-calculadora-costos-api-llm/">
+  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-llm-api-token-cost-calculator/"> <link rel="alternate" hreflang="ja" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-llm-api-token-cost-calculator/"> <link rel="alternate" hreflang="es" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/es-calculadora-costos-api-llm/">
+  <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Calculadora de Costos de API LLM y Ahorro de Caché de Prompts", "inLanguage": "es", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/es-calculadora-costos-api-llm/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué los tokens de salida cuestan más que los de entrada?", "acceptedAnswer": {"@type": "Answer", "text": "La generación de salida es autorregresiva y requiere ancho de banda de memoria GPU secuencial por cada token generado."}}, {"@type": "Question", "name": "¿Cómo reducir más del 50% la factura de IA sin cambiar de modelo?", "acceptedAnswer": {"@type": "Answer", "text": "Coloca las instrucciones fijas del sistema y el contexto base al inicio del prompt para aprovechar los descuentos automáticos de caché."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../../es/index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
+      <div class="lang-pills">
+        <a class="lang-pill" href="../../tools/en-llm-api-token-cost-calculator/">🇺🇸 EN</a><a class="lang-pill" href="../../tools/ja-llm-api-token-cost-calculator/">🇯🇵 日本語</a><a class="lang-pill active" href="../../tools/es-calculadora-costos-api-llm/">🇪🇸 ES</a>
+        <a class="lang-pill" href="../../es/index.html">Ver todas las calculadoras →</a>
+      </div>
+    </header>
+
+    <span class="badge">IA y FinOps en la Nube</span>
+    <h1>Calculadora de Costos de API LLM y Ahorro de Caché de Prompts</h1>
+    <p class="subtitle">Calcula al instante tu factura mensual de tokens OpenAI/Claude/Gemini y cuánto ahorras activando el caché de prompts.</p>
+
+    <div class="calc-grid">
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Parámetros de Entrada</h2>
+        
+            <div class="field">
+              <label for="num_daily_reqs"><span>Solicitudes de API por día</span></label>
+              <input type="number" id="num_daily_reqs" value="5000" min="100" max="500000" step="100">
+              <input type="range" id="rng_daily_reqs" value="5000" min="100" max="500000" step="100">
+            </div>
+            
+            <div class="field">
+              <label for="num_input_tokens"><span>Tokens de entrada promedio</span></label>
+              <input type="number" id="num_input_tokens" value="1800" min="100" max="32000" step="100">
+              <input type="range" id="rng_input_tokens" value="1800" min="100" max="32000" step="100">
+            </div>
+            
+            <div class="field">
+              <label for="num_output_tokens"><span>Tokens de salida promedio</span></label>
+              <input type="number" id="num_output_tokens" value="600" min="50" max="8000" step="50">
+              <input type="range" id="rng_output_tokens" value="600" min="50" max="8000" step="50">
+            </div>
+            
+            <div class="field">
+              <label for="num_cache_hit"><span>Tasa de acierto de caché (%)</span></label>
+              <input type="number" id="num_cache_hit" value="45" min="0" max="95" step="5">
+              <input type="range" id="rng_cache_hit" value="45" min="0" max="95" step="5">
+            </div>
+            
+      </section>
+
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Resultados en Tiempo Real</h2>
+        <div class="result-hero">
+          <div class="lbl" id="res_primary_label">Calculando...</div>
+          <div class="val" id="res_primary_val">-</div>
+        </div>
+        <div class="metrics-list" id="res_metrics"></div>
+      </section>
+    </div>
+
+    <div class="cta-box" id="pro-pack">
+      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 AHORRA EL 90% DEL TRABAJO EN EXCEL — DESCARGA INMEDIATA</div>
+      <h2 style="font-size:1.25rem;color:#fff;">Kit Pro de Optimización FinOps y Control de Costos API LLM (Panel + CSV + Python)</h2>
+      <p style="color:#cbd5e1;font-size:0.94rem;">Panel interactivo sin conexión, plantilla Excel/CSV multiescenario, script CLI en Python y guía práctica de optimización.</p>
+      <a class="btn-cta" href="https://edgepower.gumroad.com/l/npxqqt" target="_blank" rel="noopener">
+        Descargar Kit Completo FinOps IA ($15 USD)
+      </a>
+    </div>
+
+    <div class="aff-box">
+      <div>
+        <strong style="color:#fff;">💡 Recurso Recomendado:</strong>
+        <span style="color:var(--muted);margin-left:6px;">Infraestructura Cloud con Créditos Gratis para Proyectos de IA</span>
+      </div>
+      <a href="https://edgepower.gumroad.com/l/npxqqt" target="_blank" rel="noopener sponsored">Más información →</a>
+    </div>
+
+    <div class="ad-slot-placeholder" aria-hidden="true">Espacio Patrocinado de Finanzas y SaaS</div>
+
+    <section style="margin-top:32px;">
+      <h2 style="font-size:1.3rem;margin-bottom:14px;">Preguntas Frecuentes (FAQ)</h2>
+      <div class="faq-item"><h3>Q. ¿Por qué los tokens de salida cuestan más que los de entrada?</h3><p style="color:var(--muted)">La generación de salida es autorregresiva y requiere ancho de banda de memoria GPU secuencial por cada token generado.</p></div><div class="faq-item"><h3>Q. ¿Cómo reducir más del 50% la factura de IA sin cambiar de modelo?</h3><p style="color:var(--muted)">Coloca las instrucciones fijas del sistema y el contexto base al inicio del prompt para aprovechar los descuentos automáticos de caché.</p></div>
+    </section>
+
+    
+
+    <footer>
+      <p>© 2026 SmartCalc Pro Labs · Resultados con fines informativos y de simulación; no constituyen asesoría fiscal o legal.</p>
+    </footer>
+  </div>
+
+  <script>
+    const INPUT_IDS = ["daily_reqs", "input_tokens", "output_tokens", "cache_hit"];
+    function compute(v) {
+      
+            const monthlyReqs = v.daily_reqs * 30;
+            const rawInputUsd = (monthlyReqs * v.input_tokens / 1000000) * 2.50;
+            const cachedInputUsd = rawInputUsd * (1 - (v.cache_hit / 100) * 0.75);
+            const outputUsd = (monthlyReqs * v.output_tokens / 1000000) * 10.00;
+            const totalUsd = cachedInputUsd + outputUsd;
+            return {
+                primary_label: "Gasto Mensual Estimado en API de IA",
+                primary_value: "$" + totalUsd.toFixed(2) + " USD / mes",
+                metrics: [
+                    { label: "Ahorro mensual por caché de prompts", value: "$" + (rawInputUsd - cachedInputUsd).toFixed(2) + " ahorrados" },
+                    { label: "Volumen mensual total de tokens", value: ((monthlyReqs * (v.input_tokens + v.output_tokens)) / 1000000).toFixed(1) + "M tokens" },
+                    { label: "Costo efectivo por 1,000 llamadas", value: "$" + ((totalUsd / monthlyReqs) * 1000).toFixed(3) + " USD" },
+                    { label: "Presupuesto anualizado de IA", value: "$" + (totalUsd * 12).toFixed(0) + " USD / año" }
+                ]
+            };
+        
+    }
+    function refresh() {
+      const vals = {};
+      for (const id of INPUT_IDS) {
+        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
+      }
+      const out = compute(vals);
+      document.getElementById('res_primary_label').textContent = out.primary_label;
+      document.getElementById('res_primary_val').textContent = out.primary_value;
+      const box = document.getElementById('res_metrics');
+      box.innerHTML = out.metrics.map(m =>
+        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
+      ).join('');
+    }
+    for (const id of INPUT_IDS) {
+      const numEl = document.getElementById('num_' + id);
+      const rngEl = document.getElementById('rng_' + id);
+      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
+      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+    }
+    refresh();
+  </script>
+</body>
+</html>
