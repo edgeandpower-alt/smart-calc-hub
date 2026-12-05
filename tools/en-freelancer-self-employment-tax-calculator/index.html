@@ -8,12 +8,16 @@
   <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelancer-self-employment-tax-calculator/">
   <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
   <link rel="stylesheet" href="../../styles.css">
+  <script>(function(){const t=localStorage.getItem('sc_theme')||'light';if(t==='light')document.documentElement.setAttribute('data-theme','light');window.toggleTheme=function(){const cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';if(cur==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');localStorage.setItem('sc_theme',cur);const b=document.getElementById('themeBtn');if(b)b.textContent=cur==='light'?'🌙 Dark':'☀️ Light';};window.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('themeBtn');if(b)b.textContent=(document.documentElement.getAttribute('data-theme')==='light')?'🌙 Dark':'☀️ Light';});})();</script>
 </head>
 <body>
   <div class="container">
     <header class="nav">
       <a class="brand" href="../../index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
-      <a href="../../index.html">All Calculators →</a>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button id="themeBtn" class="theme-btn" type="button" onclick="toggleTheme()">☀️ Light</button>
+        <a href="../../index.html">All Calculators →</a>
+      </div>
     </header>
     <span class="badge">Freelance &amp; Solopreneur Finance</span>
     <h1>Freelancer &amp; Solopreneur Net Take-Home Pay &amp; Quarterly Tax Estimator</h1>
