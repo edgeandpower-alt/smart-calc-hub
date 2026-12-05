@@ -5,103 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LLM API Token Cost &amp; Prompt Caching Savings Calculator | SmartCalc Pro Labs</title>
   <meta name="description" content="Estimate monthly OpenAI/Claude/Gemini API bills, token throughput, and exact prompt-caching cost savings in real time.">
-  <meta name="keywords" content="LLM API cost calculator, OpenAI token price estimator, prompt caching savings calculator, AI SaaS FinOps">
   <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-llm-api-token-cost-calculator/">
-  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-llm-api-token-cost-calculator/"> <link rel="alternate" hreflang="ja" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-llm-api-token-cost-calculator/"> <link rel="alternate" hreflang="es" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/es-calculadora-costos-api-llm/">
   <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
   <link rel="stylesheet" href="../../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LLM API Token Cost & Prompt Caching Savings Calculator", "inLanguage": "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-llm-api-token-cost-calculator/"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are output tokens 3x to 5x more expensive than input tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Output generation is autoregressive and memory-bandwidth bound, requiring sequential KV-cache reads for every generated token."}}, {"@type": "Question", "name": "How do I achieve a 50%+ prompt cache hit rate in production?", "acceptedAnswer": {"@type": "Answer", "text": "Place static system instructions, tool schemas, and reference documents at the exact prefix of your prompt so repeated calls hit cached token blocks."}}]}</script>
 </head>
 <body>
   <div class="container">
     <header class="nav">
       <a class="brand" href="../../index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
-      <div class="lang-pills">
-        <a class="lang-pill active" href="../../tools/en-llm-api-token-cost-calculator/">🇺🇸 EN</a><a class="lang-pill" href="../../tools/ja-llm-api-token-cost-calculator/">🇯🇵 日本語</a><a class="lang-pill" href="../../tools/es-calculadora-costos-api-llm/">🇪🇸 ES</a>
-        <a class="lang-pill" href="../../index.html">All Calculators →</a>
-      </div>
+      <a href="../../index.html">All Calculators →</a>
     </header>
-
     <span class="badge">AI &amp; Cloud FinOps</span>
     <h1>LLM API Token Cost &amp; Prompt Caching Savings Calculator</h1>
     <p class="subtitle">Estimate monthly OpenAI/Claude/Gemini API bills, token throughput, and exact prompt-caching cost savings in real time.</p>
-
     <div class="calc-grid">
-      <section class="panel">
-        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2>
-        
-            <div class="field">
-              <label for="num_daily_reqs"><span>Daily API Requests</span></label>
-              <input type="number" id="num_daily_reqs" value="5000" min="100" max="500000" step="100">
-              <input type="range" id="rng_daily_reqs" value="5000" min="100" max="500000" step="100">
-            </div>
-            
-            <div class="field">
-              <label for="num_input_tokens"><span>Avg Input Tokens per Call</span></label>
-              <input type="number" id="num_input_tokens" value="1800" min="100" max="32000" step="100">
-              <input type="range" id="rng_input_tokens" value="1800" min="100" max="32000" step="100">
-            </div>
-            
-            <div class="field">
-              <label for="num_output_tokens"><span>Avg Output Tokens per Call</span></label>
-              <input type="number" id="num_output_tokens" value="600" min="50" max="8000" step="50">
-              <input type="range" id="rng_output_tokens" value="600" min="50" max="8000" step="50">
-            </div>
-            
-            <div class="field">
-              <label for="num_cache_hit"><span>Prompt Cache Hit Rate (%)</span></label>
-              <input type="number" id="num_cache_hit" value="45" min="0" max="95" step="5">
-              <input type="range" id="rng_cache_hit" value="45" min="0" max="95" step="5">
-            </div>
-            
-      </section>
-
-      <section class="panel">
-        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
-        <div class="result-hero">
-          <div class="lbl" id="res_primary_label">Calculating...</div>
-          <div class="val" id="res_primary_val">-</div>
-        </div>
+      <section class="panel"><h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2><div class="field"><label for="num_daily_reqs"><span>Daily API Requests</span></label><input type="number" id="num_daily_reqs" value="5000" min="100" max="500000" step="100"><input type="range" id="rng_daily_reqs" value="5000" min="100" max="500000" step="100"></div><div class="field"><label for="num_input_tokens"><span>Avg Input Tokens per Call</span></label><input type="number" id="num_input_tokens" value="1800" min="100" max="32000" step="100"><input type="range" id="rng_input_tokens" value="1800" min="100" max="32000" step="100"></div><div class="field"><label for="num_output_tokens"><span>Avg Output Tokens per Call</span></label><input type="number" id="num_output_tokens" value="600" min="50" max="8000" step="50"><input type="range" id="rng_output_tokens" value="600" min="50" max="8000" step="50"></div><div class="field"><label for="num_cache_hit"><span>Prompt Cache Hit Rate (%)</span></label><input type="number" id="num_cache_hit" value="45" min="0" max="95" step="5"><input type="range" id="rng_cache_hit" value="45" min="0" max="95" step="5"></div></section>
+      <section class="panel"><h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
+        <div class="result-hero"><div class="lbl" id="res_primary_label">Calculating...</div><div class="val" id="res_primary_val">-</div></div>
         <div class="metrics-list" id="res_metrics"></div>
       </section>
     </div>
-
-    <div class="cta-box" id="pro-pack">
-      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
-      <h2 style="font-size:1.25rem;color:#fff;">AI SaaS LLM Cost Guardrail &amp; FinOps Automation Kit (Dashboard + CSV + Python)</h2>
-      <p style="color:#cbd5e1;font-size:0.94rem;">Offline interactive FinOps dashboard, multi-tier token budget spreadsheet (.csv), Python token-cap middleware CLI, and prompt compression playbook.</p>
-      <a class="btn-cta" href="https://edgepower.gumroad.com/l/npxqqt" target="_blank" rel="noopener">
-        Download Complete LLM FinOps Toolkit ($15)
-      </a>
-    </div>
-
-    <div class="aff-box">
-      <div>
-        <strong style="color:#fff;">💡 Recommended Tool:</strong>
-        <span style="color:var(--muted);margin-left:6px;">Deploy AI Backends with $200 Free Cloud Credits</span>
-      </div>
-      <a href="https://edgepower.gumroad.com/l/npxqqt" target="_blank" rel="noopener sponsored">Learn More →</a>
-    </div>
-
-    <div class="ad-slot-placeholder" aria-hidden="true">Sponsored Business &amp; FinOps Partner Slot</div>
-
-    <section style="margin-top:32px;">
-      <h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2>
-      <div class="faq-item"><h3>Q. Why are output tokens 3x to 5x more expensive than input tokens?</h3><p style="color:var(--muted)">Output generation is autoregressive and memory-bandwidth bound, requiring sequential KV-cache reads for every generated token.</p></div><div class="faq-item"><h3>Q. How do I achieve a 50%+ prompt cache hit rate in production?</h3><p style="color:var(--muted)">Place static system instructions, tool schemas, and reference documents at the exact prefix of your prompt so repeated calls hit cached token blocks.</p></div>
-    </section>
-
+    
+            <div class="cta-box" id="pro-pack">
+              <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
+              <h2 style="font-size:1.25rem;color:#fff;">AI SaaS LLM Cost Guardrail &amp; FinOps Automation Kit (Dashboard + CSV + Python)</h2>
+              <p style="color:#cbd5e1;font-size:0.94rem;">Offline interactive FinOps dashboard, multi-tier token budget spreadsheet (.csv), Python token-cap middleware CLI, and prompt compression playbook.</p>
+              <a class="btn-cta" href="https://edgepower.gumroad.com/l/npxqqt" target="_blank" rel="noopener">Download Complete LLM FinOps Toolkit ($15)</a>
+            </div>
+            
+    <section style="margin-top:32px;"><h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2><div class="faq-item"><h3>Q. Why are output tokens 3x to 5x more expensive than input tokens?</h3><p style="color:var(--muted)">Output generation is autoregressive and memory-bandwidth bound, requiring sequential KV-cache reads for every generated token.</p></div><div class="faq-item"><h3>Q. How do I achieve a 50%+ prompt cache hit rate in production?</h3><p style="color:var(--muted)">Place static system instructions, tool schemas, and reference documents at the exact prefix of your prompt so repeated calls hit cached token blocks.</p></div></section>
     <section style="margin-top:36px;"><h2 style="font-size:1.3rem;margin-bottom:8px;">Related Calculators &amp; Financial Simulators</h2><div class="related-grid"><a class="tool-card" href="../../tools/en-saas-ltv-cac-runway-simulator/"><span class="badge">SaaS &amp; Startup Finance</span><h3>SaaS LTV:CAC, Churn &amp; 12-Month MRR Growth Simulator</h3><p>Model customer lifetime value (LTV), CAC payback months, churn sensitivity,...</p></a><a class="tool-card" href="../../tools/en-freelancer-self-employment-tax-calculator/"><span class="badge">Freelance &amp; Solopreneur Finance</span><h3>Freelancer &amp; Solopreneur Net Take-Home Pay &amp; Quarterly Tax Estimator</h3><p>Calculate true net monthly take-home pay after business expenses, self-empl...</p></a><a class="tool-card" href="../../tools/en-capital-gains-dividend-compounding-calculator/"><span class="badge">Investing &amp; Wealth Tools</span><h3>Capital Gains Tax-Loss Harvesting &amp; Net Dividend Cashflow Calculator</h3><p>Simulate net capital gains tax after loss harvesting offsets and calculate ...</p></a><a class="tool-card" href="../../tools/en-ecommerce-roas-breakeven-cpa-calculator/"><span class="badge">E-Commerce &amp; Paid Ads</span><h3>E-Commerce Break-Even ROAS &amp; Target CPA Profit Calculator</h3><p>Calculate your exact break-even ROAS, maximum allowable CPA, and net ad pro...</p></a><a class="tool-card" href="../../tools/en-freelance-hourly-rate-retainer-calculator/"><span class="badge">Freelance &amp; Agency Pricing</span><h3>Freelance Minimum Billable Hourly Rate &amp; Monthly Retainer Calculator</h3><p>Reverse-engineer your required hourly rate and client retainer pricing from...</p></a><a class="tool-card" href="../../tools/en-real-estate-rental-cashflow-cap-rate-simulator/"><span class="badge">Real Estate &amp; Mortgage Analytics</span><h3>Rental Property Cash-on-Cash Return, Cap Rate &amp; DSCR Mortgage Calculator</h3><p>Analyze monthly net rental cashflow, Cap Rate, Cash-on-Cash ROI, and lender...</p></a></div></section>
-
-    <footer>
-      <p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p>
-    </footer>
+    <footer><p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p></footer>
   </div>
-
   <script>
     const INPUT_IDS = ["daily_reqs", "input_tokens", "output_tokens", "cache_hit"];
-    function compute(v) {
-      
+    function compute(v) { 
             const monthlyReqs = v.daily_reqs * 30;
             const inPricePerM = 2.50;
             const outPricePerM = 10.00;
@@ -121,26 +59,19 @@
                     { label: "Annualized AI Infrastructure Run-Rate", value: "$" + (totalUsd * 12).toFixed(0) + " / year" }
                 ]
             };
-        
-    }
+         }
     function refresh() {
       const vals = {};
-      for (const id of INPUT_IDS) {
-        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
-      }
+      for (const id of INPUT_IDS) vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
       const out = compute(vals);
       document.getElementById('res_primary_label').textContent = out.primary_label;
       document.getElementById('res_primary_val').textContent = out.primary_value;
-      const box = document.getElementById('res_metrics');
-      box.innerHTML = out.metrics.map(m =>
-        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
-      ).join('');
+      document.getElementById('res_metrics').innerHTML = out.metrics.map(m => `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`).join('');
     }
     for (const id of INPUT_IDS) {
-      const numEl = document.getElementById('num_' + id);
-      const rngEl = document.getElementById('rng_' + id);
-      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
-      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+      const n = document.getElementById('num_' + id), r = document.getElementById('rng_' + id);
+      n.addEventListener('input', () => { r.value = n.value; refresh(); });
+      r.addEventListener('input', () => { n.value = r.value; refresh(); });
     }
     refresh();
   </script>

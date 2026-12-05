@@ -5,103 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>E-Commerce Break-Even ROAS &amp; Target CPA Profit Calculator | SmartCalc Pro Labs</title>
   <meta name="description" content="Calculate your exact break-even ROAS, maximum allowable CPA, and net ad profit margin after COGS, shipping, and gateway fees.">
-  <meta name="keywords" content="break even ROAS calculator, target CPA calculator, Shopify ad profit estimator, ecommerce unit economics">
   <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-ecommerce-roas-breakeven-cpa-calculator/">
-  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-ecommerce-roas-breakeven-cpa-calculator/"> <link rel="alternate" hreflang="ko" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/kr-ecommerce-roas-margin-calculator/">
   <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
   <link rel="stylesheet" href="../../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "E-Commerce Break-Even ROAS & Target CPA Profit Calculator", "inLanguage": "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-ecommerce-roas-breakeven-cpa-calculator/"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is a 2.5x ROAS profitable for one store and losing money for another?", "acceptedAnswer": {"@type": "Answer", "text": "Break-even ROAS equals 1 divided by your contribution margin. A 70% margin digital/beauty brand breaks even at 1.43x ROAS, while a 25% margin dropship store needs 4.0x ROAS just to break even."}}, {"@type": "Question", "name": "Should I include payment processing fees in COGS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes—Stripe/Shopify/PayPal fees (2.9% + $0.30) come directly off top-line AOV and raise your true break-even ROAS."}}]}</script>
 </head>
 <body>
   <div class="container">
     <header class="nav">
       <a class="brand" href="../../index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
-      <div class="lang-pills">
-        <a class="lang-pill active" href="../../tools/en-ecommerce-roas-breakeven-cpa-calculator/">🇺🇸 EN</a><a class="lang-pill" href="../../tools/kr-ecommerce-roas-margin-calculator/">🇰🇷 한국어</a>
-        <a class="lang-pill" href="../../index.html">All Calculators →</a>
-      </div>
+      <a href="../../index.html">All Calculators →</a>
     </header>
-
     <span class="badge">E-Commerce &amp; Paid Ads</span>
     <h1>E-Commerce Break-Even ROAS &amp; Target CPA Profit Calculator</h1>
     <p class="subtitle">Calculate your exact break-even ROAS, maximum allowable CPA, and net ad profit margin after COGS, shipping, and gateway fees.</p>
-
     <div class="calc-grid">
-      <section class="panel">
-        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2>
-        
-            <div class="field">
-              <label for="num_aov"><span>Average Order Value - AOV ($)</span></label>
-              <input type="number" id="num_aov" value="68" min="10" max="2000" step="2">
-              <input type="range" id="rng_aov" value="68" min="10" max="2000" step="2">
-            </div>
-            
-            <div class="field">
-              <label for="num_cogs_pct"><span>Product COGS + Shipping (%)</span></label>
-              <input type="number" id="num_cogs_pct" value="36" min="5" max="85" step="1">
-              <input type="range" id="rng_cogs_pct" value="36" min="5" max="85" step="1">
-            </div>
-            
-            <div class="field">
-              <label for="num_ad_spend"><span>Monthly Ad Spend ($)</span></label>
-              <input type="number" id="num_ad_spend" value="5000" min="100" max="200000" step="100">
-              <input type="range" id="rng_ad_spend" value="5000" min="100" max="200000" step="100">
-            </div>
-            
-            <div class="field">
-              <label for="num_actual_roas"><span>Current Campaign ROAS (x)</span></label>
-              <input type="number" id="num_actual_roas" value="2.8" min="0.5" max="12.0" step="0.1">
-              <input type="range" id="rng_actual_roas" value="2.8" min="0.5" max="12.0" step="0.1">
-            </div>
-            
-      </section>
-
-      <section class="panel">
-        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
-        <div class="result-hero">
-          <div class="lbl" id="res_primary_label">Calculating...</div>
-          <div class="val" id="res_primary_val">-</div>
-        </div>
+      <section class="panel"><h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2><div class="field"><label for="num_aov"><span>Average Order Value - AOV ($)</span></label><input type="number" id="num_aov" value="68" min="10" max="2000" step="2"><input type="range" id="rng_aov" value="68" min="10" max="2000" step="2"></div><div class="field"><label for="num_cogs_pct"><span>Product COGS + Shipping (%)</span></label><input type="number" id="num_cogs_pct" value="36" min="5" max="85" step="1"><input type="range" id="rng_cogs_pct" value="36" min="5" max="85" step="1"></div><div class="field"><label for="num_ad_spend"><span>Monthly Ad Spend ($)</span></label><input type="number" id="num_ad_spend" value="5000" min="100" max="200000" step="100"><input type="range" id="rng_ad_spend" value="5000" min="100" max="200000" step="100"></div><div class="field"><label for="num_actual_roas"><span>Current Campaign ROAS (x)</span></label><input type="number" id="num_actual_roas" value="2.8" min="0.5" max="12.0" step="0.1"><input type="range" id="rng_actual_roas" value="2.8" min="0.5" max="12.0" step="0.1"></div></section>
+      <section class="panel"><h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
+        <div class="result-hero"><div class="lbl" id="res_primary_label">Calculating...</div><div class="val" id="res_primary_val">-</div></div>
         <div class="metrics-list" id="res_metrics"></div>
       </section>
     </div>
-
-    <div class="cta-box" id="pro-pack">
-      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
-      <h2 style="font-size:1.25rem;color:#fff;">E-Commerce Paid Ads ROAS, CPA &amp; SKU Margin Command Kit (Dashboard + CSV + CLI)</h2>
-      <p style="color:#cbd5e1;font-size:0.94rem;">Offline interactive ad-profit dashboard, multi-SKU break-even spreadsheet (.csv), Python ROAS sensitivity CLI, and scaling checklist.</p>
-      <a class="btn-cta" href="https://edgepower.gumroad.com/l/mqqxri" target="_blank" rel="noopener">
-        Download E-Commerce ROAS &amp; Margin Pro Kit ($15)
-      </a>
-    </div>
-
-    <div class="aff-box">
-      <div>
-        <strong style="color:#fff;">💡 Recommended Tool:</strong>
-        <span style="color:var(--muted);margin-left:6px;">High-Converting Landing Page &amp; Ad Analytics Suite</span>
-      </div>
-      <a href="https://edgepower.gumroad.com/l/mqqxri" target="_blank" rel="noopener sponsored">Learn More →</a>
-    </div>
-
-    <div class="ad-slot-placeholder" aria-hidden="true">Sponsored Business &amp; FinOps Partner Slot</div>
-
-    <section style="margin-top:32px;">
-      <h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2>
-      <div class="faq-item"><h3>Q. Why is a 2.5x ROAS profitable for one store and losing money for another?</h3><p style="color:var(--muted)">Break-even ROAS equals 1 divided by your contribution margin. A 70% margin digital/beauty brand breaks even at 1.43x ROAS, while a 25% margin dropship store needs 4.0x ROAS just to break even.</p></div><div class="faq-item"><h3>Q. Should I include payment processing fees in COGS?</h3><p style="color:var(--muted)">Yes—Stripe/Shopify/PayPal fees (2.9% + $0.30) come directly off top-line AOV and raise your true break-even ROAS.</p></div>
-    </section>
-
+    
+            <div class="cta-box" id="pro-pack">
+              <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
+              <h2 style="font-size:1.25rem;color:#fff;">E-Commerce Paid Ads ROAS, CPA &amp; SKU Margin Command Kit (Dashboard + CSV + CLI)</h2>
+              <p style="color:#cbd5e1;font-size:0.94rem;">Offline interactive ad-profit dashboard, multi-SKU break-even spreadsheet (.csv), Python ROAS sensitivity CLI, and scaling checklist.</p>
+              <a class="btn-cta" href="https://edgepower.gumroad.com/l/mqqxri" target="_blank" rel="noopener">Download E-Commerce ROAS &amp; Margin Pro Kit ($15)</a>
+            </div>
+            
+    <section style="margin-top:32px;"><h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2><div class="faq-item"><h3>Q. Why is a 2.5x ROAS profitable for one store and losing money for another?</h3><p style="color:var(--muted)">Break-even ROAS equals 1 divided by your contribution margin. A 70% margin digital/beauty brand breaks even at 1.43x ROAS, while a 25% margin dropship store needs 4.0x ROAS just to break even.</p></div><div class="faq-item"><h3>Q. Should I include payment processing fees in COGS?</h3><p style="color:var(--muted)">Yes—Stripe/Shopify/PayPal fees (2.9% + $0.30) come directly off top-line AOV and raise your true break-even ROAS.</p></div></section>
     <section style="margin-top:36px;"><h2 style="font-size:1.3rem;margin-bottom:8px;">Related Calculators &amp; Financial Simulators</h2><div class="related-grid"><a class="tool-card" href="../../tools/en-llm-api-token-cost-calculator/"><span class="badge">AI &amp; Cloud FinOps</span><h3>LLM API Token Cost &amp; Prompt Caching Savings Calculator</h3><p>Estimate monthly OpenAI/Claude/Gemini API bills, token throughput, and exac...</p></a><a class="tool-card" href="../../tools/en-saas-ltv-cac-runway-simulator/"><span class="badge">SaaS &amp; Startup Finance</span><h3>SaaS LTV:CAC, Churn &amp; 12-Month MRR Growth Simulator</h3><p>Model customer lifetime value (LTV), CAC payback months, churn sensitivity,...</p></a><a class="tool-card" href="../../tools/en-freelancer-self-employment-tax-calculator/"><span class="badge">Freelance &amp; Solopreneur Finance</span><h3>Freelancer &amp; Solopreneur Net Take-Home Pay &amp; Quarterly Tax Estimator</h3><p>Calculate true net monthly take-home pay after business expenses, self-empl...</p></a><a class="tool-card" href="../../tools/en-capital-gains-dividend-compounding-calculator/"><span class="badge">Investing &amp; Wealth Tools</span><h3>Capital Gains Tax-Loss Harvesting &amp; Net Dividend Cashflow Calculator</h3><p>Simulate net capital gains tax after loss harvesting offsets and calculate ...</p></a><a class="tool-card" href="../../tools/en-freelance-hourly-rate-retainer-calculator/"><span class="badge">Freelance &amp; Agency Pricing</span><h3>Freelance Minimum Billable Hourly Rate &amp; Monthly Retainer Calculator</h3><p>Reverse-engineer your required hourly rate and client retainer pricing from...</p></a><a class="tool-card" href="../../tools/en-real-estate-rental-cashflow-cap-rate-simulator/"><span class="badge">Real Estate &amp; Mortgage Analytics</span><h3>Rental Property Cash-on-Cash Return, Cap Rate &amp; DSCR Mortgage Calculator</h3><p>Analyze monthly net rental cashflow, Cap Rate, Cash-on-Cash ROI, and lender...</p></a></div></section>
-
-    <footer>
-      <p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p>
-    </footer>
+    <footer><p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p></footer>
   </div>
-
   <script>
     const INPUT_IDS = ["aov", "cogs_pct", "ad_spend", "actual_roas"];
-    function compute(v) {
-      
+    function compute(v) { 
             const feePct = 3.2;
             const grossMarginPct = Math.max(1, 100 - v.cogs_pct - feePct) / 100;
             const breakEvenRoas = 1 / grossMarginPct;
@@ -118,26 +56,19 @@
                     { label: "Campaign Status", value: v.actual_roas >= breakEvenRoas ? "Profitable Scaling Zone" : "Below Break-Even" }
                 ]
             };
-        
-    }
+         }
     function refresh() {
       const vals = {};
-      for (const id of INPUT_IDS) {
-        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
-      }
+      for (const id of INPUT_IDS) vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
       const out = compute(vals);
       document.getElementById('res_primary_label').textContent = out.primary_label;
       document.getElementById('res_primary_val').textContent = out.primary_value;
-      const box = document.getElementById('res_metrics');
-      box.innerHTML = out.metrics.map(m =>
-        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
-      ).join('');
+      document.getElementById('res_metrics').innerHTML = out.metrics.map(m => `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`).join('');
     }
     for (const id of INPUT_IDS) {
-      const numEl = document.getElementById('num_' + id);
-      const rngEl = document.getElementById('rng_' + id);
-      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
-      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+      const n = document.getElementById('num_' + id), r = document.getElementById('rng_' + id);
+      n.addEventListener('input', () => { r.value = n.value; refresh(); });
+      r.addEventListener('input', () => { n.value = r.value; refresh(); });
     }
     refresh();
   </script>

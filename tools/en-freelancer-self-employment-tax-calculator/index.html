@@ -5,97 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Freelancer &amp; Solopreneur Net Take-Home Pay &amp; Quarterly Tax Estimator | SmartCalc Pro Labs</title>
   <meta name="description" content="Calculate true net monthly take-home pay after business expenses, self-employment tax (15.3%), and income tax reserves.">
-  <meta name="keywords" content="freelance tax calculator, 1099 self employment tax estimator, solopreneur net income calculator, quarterly estimated tax tool">
   <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelancer-self-employment-tax-calculator/">
-  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelancer-self-employment-tax-calculator/"> <link rel="alternate" hreflang="ko" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/kr-freelancer-net-income-calculator/">
   <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
   <link rel="stylesheet" href="../../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Freelancer & Solopreneur Net Take-Home Pay & Quarterly Tax Estimator", "inLanguage": "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelancer-self-employment-tax-calculator/"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much of each client invoice should a freelancer set aside for taxes?", "acceptedAnswer": {"@type": "Answer", "text": "Most independent contractors set aside 25% to 32% of net profit in a separate high-yield account to cover both self-employment and quarterly income taxes."}}, {"@type": "Question", "name": "Which deductions lower self-employment tax directly?", "acceptedAnswer": {"@type": "Answer", "text": "Legitimate Schedule C business expenses—software subscriptions, home office percentage, hardware, contractor fees, and professional tools—reduce both income tax and 15.3% SE tax."}}]}</script>
 </head>
 <body>
   <div class="container">
     <header class="nav">
       <a class="brand" href="../../index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
-      <div class="lang-pills">
-        <a class="lang-pill active" href="../../tools/en-freelancer-self-employment-tax-calculator/">🇺🇸 EN</a><a class="lang-pill" href="../../tools/kr-freelancer-net-income-calculator/">🇰🇷 한국어</a>
-        <a class="lang-pill" href="../../index.html">All Calculators →</a>
-      </div>
+      <a href="../../index.html">All Calculators →</a>
     </header>
-
     <span class="badge">Freelance &amp; Solopreneur Finance</span>
     <h1>Freelancer &amp; Solopreneur Net Take-Home Pay &amp; Quarterly Tax Estimator</h1>
     <p class="subtitle">Calculate true net monthly take-home pay after business expenses, self-employment tax (15.3%), and income tax reserves.</p>
-
     <div class="calc-grid">
-      <section class="panel">
-        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2>
-        
-            <div class="field">
-              <label for="num_annual_rev"><span>Annual Gross Freelance Revenue ($)</span></label>
-              <input type="number" id="num_annual_rev" value="95000" min="10000" max="500000" step="2500">
-              <input type="range" id="rng_annual_rev" value="95000" min="10000" max="500000" step="2500">
-            </div>
-            
-            <div class="field">
-              <label for="num_expense_rate"><span>Deductible Business Expenses (%)</span></label>
-              <input type="number" id="num_expense_rate" value="22" min="0" max="75" step="1">
-              <input type="range" id="rng_expense_rate" value="22" min="0" max="75" step="1">
-            </div>
-            
-            <div class="field">
-              <label for="num_effective_tax"><span>Estimated Income Tax Bracket (%)</span></label>
-              <input type="number" id="num_effective_tax" value="18" min="5" max="40" step="1">
-              <input type="range" id="rng_effective_tax" value="18" min="5" max="40" step="1">
-            </div>
-            
-      </section>
-
-      <section class="panel">
-        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
-        <div class="result-hero">
-          <div class="lbl" id="res_primary_label">Calculating...</div>
-          <div class="val" id="res_primary_val">-</div>
-        </div>
+      <section class="panel"><h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2><div class="field"><label for="num_annual_rev"><span>Annual Gross Freelance Revenue ($)</span></label><input type="number" id="num_annual_rev" value="95000" min="10000" max="500000" step="2500"><input type="range" id="rng_annual_rev" value="95000" min="10000" max="500000" step="2500"></div><div class="field"><label for="num_expense_rate"><span>Deductible Business Expenses (%)</span></label><input type="number" id="num_expense_rate" value="22" min="0" max="75" step="1"><input type="range" id="rng_expense_rate" value="22" min="0" max="75" step="1"></div><div class="field"><label for="num_effective_tax"><span>Estimated Income Tax Bracket (%)</span></label><input type="number" id="num_effective_tax" value="18" min="5" max="40" step="1"><input type="range" id="rng_effective_tax" value="18" min="5" max="40" step="1"></div></section>
+      <section class="panel"><h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
+        <div class="result-hero"><div class="lbl" id="res_primary_label">Calculating...</div><div class="val" id="res_primary_val">-</div></div>
         <div class="metrics-list" id="res_metrics"></div>
       </section>
     </div>
-
-    <div class="cta-box" id="pro-pack">
-      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
-      <h2 style="font-size:1.25rem;color:#fff;">Solopreneur &amp; 1099 Freelancer Tax Reserve + Bookkeeping Tracker Pro Kit</h2>
-      <p style="color:#cbd5e1;font-size:0.94rem;">Offline interactive tax reserve dashboard, expense deduction spreadsheet (.csv), Python quarterly estimator CLI, and write-off checklist.</p>
-      <a class="btn-cta" href="https://edgepower.gumroad.com/l/qxmxzl" target="_blank" rel="noopener">
-        Download Freelancer Tax &amp; Bookkeeping Pro Kit ($12)
-      </a>
-    </div>
-
-    <div class="aff-box">
-      <div>
-        <strong style="color:#fff;">💡 Recommended Tool:</strong>
-        <span style="color:var(--muted);margin-left:6px;">Automated Expense Tracking &amp; Invoicing for Solopreneurs</span>
-      </div>
-      <a href="https://edgepower.gumroad.com/l/qxmxzl" target="_blank" rel="noopener sponsored">Learn More →</a>
-    </div>
-
-    <div class="ad-slot-placeholder" aria-hidden="true">Sponsored Business &amp; FinOps Partner Slot</div>
-
-    <section style="margin-top:32px;">
-      <h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2>
-      <div class="faq-item"><h3>Q. How much of each client invoice should a freelancer set aside for taxes?</h3><p style="color:var(--muted)">Most independent contractors set aside 25% to 32% of net profit in a separate high-yield account to cover both self-employment and quarterly income taxes.</p></div><div class="faq-item"><h3>Q. Which deductions lower self-employment tax directly?</h3><p style="color:var(--muted)">Legitimate Schedule C business expenses—software subscriptions, home office percentage, hardware, contractor fees, and professional tools—reduce both income tax and 15.3% SE tax.</p></div>
-    </section>
-
+    
+            <div class="cta-box" id="pro-pack">
+              <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
+              <h2 style="font-size:1.25rem;color:#fff;">Solopreneur &amp; 1099 Freelancer Tax Reserve + Bookkeeping Tracker Pro Kit</h2>
+              <p style="color:#cbd5e1;font-size:0.94rem;">Offline interactive tax reserve dashboard, expense deduction spreadsheet (.csv), Python quarterly estimator CLI, and write-off checklist.</p>
+              <a class="btn-cta" href="https://edgepower.gumroad.com/l/qxmxzl" target="_blank" rel="noopener">Download Freelancer Tax &amp; Bookkeeping Pro Kit ($12)</a>
+            </div>
+            
+    <section style="margin-top:32px;"><h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2><div class="faq-item"><h3>Q. How much of each client invoice should a freelancer set aside for taxes?</h3><p style="color:var(--muted)">Most independent contractors set aside 25% to 32% of net profit in a separate high-yield account to cover both self-employment and quarterly income taxes.</p></div><div class="faq-item"><h3>Q. Which deductions lower self-employment tax directly?</h3><p style="color:var(--muted)">Legitimate Schedule C business expenses—software subscriptions, home office percentage, hardware, contractor fees, and professional tools—reduce both income tax and 15.3% SE tax.</p></div></section>
     <section style="margin-top:36px;"><h2 style="font-size:1.3rem;margin-bottom:8px;">Related Calculators &amp; Financial Simulators</h2><div class="related-grid"><a class="tool-card" href="../../tools/en-llm-api-token-cost-calculator/"><span class="badge">AI &amp; Cloud FinOps</span><h3>LLM API Token Cost &amp; Prompt Caching Savings Calculator</h3><p>Estimate monthly OpenAI/Claude/Gemini API bills, token throughput, and exac...</p></a><a class="tool-card" href="../../tools/en-saas-ltv-cac-runway-simulator/"><span class="badge">SaaS &amp; Startup Finance</span><h3>SaaS LTV:CAC, Churn &amp; 12-Month MRR Growth Simulator</h3><p>Model customer lifetime value (LTV), CAC payback months, churn sensitivity,...</p></a><a class="tool-card" href="../../tools/en-capital-gains-dividend-compounding-calculator/"><span class="badge">Investing &amp; Wealth Tools</span><h3>Capital Gains Tax-Loss Harvesting &amp; Net Dividend Cashflow Calculator</h3><p>Simulate net capital gains tax after loss harvesting offsets and calculate ...</p></a><a class="tool-card" href="../../tools/en-ecommerce-roas-breakeven-cpa-calculator/"><span class="badge">E-Commerce &amp; Paid Ads</span><h3>E-Commerce Break-Even ROAS &amp; Target CPA Profit Calculator</h3><p>Calculate your exact break-even ROAS, maximum allowable CPA, and net ad pro...</p></a><a class="tool-card" href="../../tools/en-freelance-hourly-rate-retainer-calculator/"><span class="badge">Freelance &amp; Agency Pricing</span><h3>Freelance Minimum Billable Hourly Rate &amp; Monthly Retainer Calculator</h3><p>Reverse-engineer your required hourly rate and client retainer pricing from...</p></a><a class="tool-card" href="../../tools/en-real-estate-rental-cashflow-cap-rate-simulator/"><span class="badge">Real Estate &amp; Mortgage Analytics</span><h3>Rental Property Cash-on-Cash Return, Cap Rate &amp; DSCR Mortgage Calculator</h3><p>Analyze monthly net rental cashflow, Cap Rate, Cash-on-Cash ROI, and lender...</p></a></div></section>
-
-    <footer>
-      <p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p>
-    </footer>
+    <footer><p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p></footer>
   </div>
-
   <script>
     const INPUT_IDS = ["annual_rev", "expense_rate", "effective_tax"];
-    function compute(v) {
-      
+    function compute(v) { 
             const gross = v.annual_rev;
             const expenses = gross * (v.expense_rate / 100);
             const netProfit = Math.max(0, gross - expenses);
@@ -113,26 +57,19 @@
                     { label: "Recommended Tax Savings Set-Aside", value: ((totalTax / Math.max(1, gross)) * 100).toFixed(1) + "% of gross" }
                 ]
             };
-        
-    }
+         }
     function refresh() {
       const vals = {};
-      for (const id of INPUT_IDS) {
-        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
-      }
+      for (const id of INPUT_IDS) vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
       const out = compute(vals);
       document.getElementById('res_primary_label').textContent = out.primary_label;
       document.getElementById('res_primary_val').textContent = out.primary_value;
-      const box = document.getElementById('res_metrics');
-      box.innerHTML = out.metrics.map(m =>
-        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
-      ).join('');
+      document.getElementById('res_metrics').innerHTML = out.metrics.map(m => `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`).join('');
     }
     for (const id of INPUT_IDS) {
-      const numEl = document.getElementById('num_' + id);
-      const rngEl = document.getElementById('rng_' + id);
-      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
-      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+      const n = document.getElementById('num_' + id), r = document.getElementById('rng_' + id);
+      n.addEventListener('input', () => { r.value = n.value; refresh(); });
+      r.addEventListener('input', () => { n.value = r.value; refresh(); });
     }
     refresh();
   </script>

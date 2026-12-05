@@ -5,103 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rental Property Cash-on-Cash Return, Cap Rate &amp; DSCR Mortgage Calculator | SmartCalc Pro Labs</title>
   <meta name="description" content="Analyze monthly net rental cashflow, Cap Rate, Cash-on-Cash ROI, and lender DSCR ratio after vacancy, maintenance, taxes, and mortgage principal/interest.">
-  <meta name="keywords" content="rental property calculator, cash on cash return calculator, cap rate DSCR simulator, Airbnb BRRRR deal analyzer">
   <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-real-estate-rental-cashflow-cap-rate-simulator/">
-  
   <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
   <link rel="stylesheet" href="../../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Rental Property Cash-on-Cash Return, Cap Rate & DSCR Mortgage Calculator", "inLanguage": "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-real-estate-rental-cashflow-cap-rate-simulator/"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What DSCR ratio do investment property lenders require?", "acceptedAnswer": {"@type": "Answer", "text": "Most DSCR mortgage lenders look for a Debt Service Coverage Ratio of 1.20x to 1.25x or higher to approve investor loans without personal W-2 income verification."}}, {"@type": "Question", "name": "What operating expense percentage should I reserve before mortgage payments?", "acceptedAnswer": {"@type": "Answer", "text": "Conservative investors allocate 25%–32% of gross rent for property taxes, landlord insurance, 5% vacancy allowance, and 8% maintenance/CapEx reserves."}}]}</script>
 </head>
 <body>
   <div class="container">
     <header class="nav">
       <a class="brand" href="../../index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
-      <div class="lang-pills">
-        
-        <a class="lang-pill" href="../../index.html">All Calculators →</a>
-      </div>
+      <a href="../../index.html">All Calculators →</a>
     </header>
-
     <span class="badge">Real Estate &amp; Mortgage Analytics</span>
     <h1>Rental Property Cash-on-Cash Return, Cap Rate &amp; DSCR Mortgage Calculator</h1>
     <p class="subtitle">Analyze monthly net rental cashflow, Cap Rate, Cash-on-Cash ROI, and lender DSCR ratio after vacancy, maintenance, taxes, and mortgage principal/interest.</p>
-
     <div class="calc-grid">
-      <section class="panel">
-        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2>
-        
-            <div class="field">
-              <label for="num_purchase_price"><span>Property Purchase Price ($)</span></label>
-              <input type="number" id="num_purchase_price" value="320000" min="30000" max="5000000" step="5000">
-              <input type="range" id="rng_purchase_price" value="320000" min="30000" max="5000000" step="5000">
-            </div>
-            
-            <div class="field">
-              <label for="num_down_pct"><span>Down Payment (%)</span></label>
-              <input type="number" id="num_down_pct" value="20" min="3" max="100" step="1">
-              <input type="range" id="rng_down_pct" value="20" min="3" max="100" step="1">
-            </div>
-            
-            <div class="field">
-              <label for="num_interest_rate"><span>Mortgage Interest Rate (%)</span></label>
-              <input type="number" id="num_interest_rate" value="6.5" min="1" max="15" step="0.1">
-              <input type="range" id="rng_interest_rate" value="6.5" min="1" max="15" step="0.1">
-            </div>
-            
-            <div class="field">
-              <label for="num_monthly_rent"><span>Gross Monthly Rent ($)</span></label>
-              <input type="number" id="num_monthly_rent" value="2850" min="300" max="50000" step="50">
-              <input type="range" id="rng_monthly_rent" value="2850" min="300" max="50000" step="50">
-            </div>
-            
-      </section>
-
-      <section class="panel">
-        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
-        <div class="result-hero">
-          <div class="lbl" id="res_primary_label">Calculating...</div>
-          <div class="val" id="res_primary_val">-</div>
-        </div>
+      <section class="panel"><h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2><div class="field"><label for="num_purchase_price"><span>Property Purchase Price ($)</span></label><input type="number" id="num_purchase_price" value="320000" min="30000" max="5000000" step="5000"><input type="range" id="rng_purchase_price" value="320000" min="30000" max="5000000" step="5000"></div><div class="field"><label for="num_down_pct"><span>Down Payment (%)</span></label><input type="number" id="num_down_pct" value="20" min="3" max="100" step="1"><input type="range" id="rng_down_pct" value="20" min="3" max="100" step="1"></div><div class="field"><label for="num_interest_rate"><span>Mortgage Interest Rate (%)</span></label><input type="number" id="num_interest_rate" value="6.5" min="1" max="15" step="0.1"><input type="range" id="rng_interest_rate" value="6.5" min="1" max="15" step="0.1"></div><div class="field"><label for="num_monthly_rent"><span>Gross Monthly Rent ($)</span></label><input type="number" id="num_monthly_rent" value="2850" min="300" max="50000" step="50"><input type="range" id="rng_monthly_rent" value="2850" min="300" max="50000" step="50"></div></section>
+      <section class="panel"><h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
+        <div class="result-hero"><div class="lbl" id="res_primary_label">Calculating...</div><div class="val" id="res_primary_val">-</div></div>
         <div class="metrics-list" id="res_metrics"></div>
       </section>
     </div>
-
-    <div class="cta-box" id="pro-pack">
-      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
-      <h2 style="font-size:1.25rem;color:#fff;">Real Estate Deal Analyzer Studio + 30-Year Amortization &amp; BRRRR Spreadsheet Pro Vault</h2>
-      <p style="color:#cbd5e1;font-size:0.94rem;">Standalone Deal Analyzer desktop/web app, multi-property comparison CSV vault, 30-year amortization Python CLI, and due-diligence checklist.</p>
-      <a class="btn-cta" href="#pro-pack" target="_blank" rel="noopener">
-        Download Real Estate Deal Analyzer Pro Vault ($29)
-      </a>
-    </div>
-
-    <div class="aff-box">
-      <div>
-        <strong style="color:#fff;">💡 Recommended Tool:</strong>
-        <span style="color:var(--muted);margin-left:6px;">Compare Investor DSCR Mortgage Rates &amp; Property Data Tools</span>
-      </div>
-      <a href="#pro-pack" target="_blank" rel="noopener sponsored">Learn More →</a>
-    </div>
-
-    <div class="ad-slot-placeholder" aria-hidden="true">Sponsored Business &amp; FinOps Partner Slot</div>
-
-    <section style="margin-top:32px;">
-      <h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2>
-      <div class="faq-item"><h3>Q. What DSCR ratio do investment property lenders require?</h3><p style="color:var(--muted)">Most DSCR mortgage lenders look for a Debt Service Coverage Ratio of 1.20x to 1.25x or higher to approve investor loans without personal W-2 income verification.</p></div><div class="faq-item"><h3>Q. What operating expense percentage should I reserve before mortgage payments?</h3><p style="color:var(--muted)">Conservative investors allocate 25%–32% of gross rent for property taxes, landlord insurance, 5% vacancy allowance, and 8% maintenance/CapEx reserves.</p></div>
-    </section>
-
+    
+            <div class="cta-box" id="pro-pack">
+              <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
+              <h2 style="font-size:1.25rem;color:#fff;">Real Estate Deal Analyzer Studio + 30-Year Amortization &amp; BRRRR Spreadsheet Pro Vault</h2>
+              <p style="color:#cbd5e1;font-size:0.94rem;">Standalone Deal Analyzer desktop/web app, multi-property comparison CSV vault, 30-year amortization Python CLI, and due-diligence checklist.</p>
+              <a class="btn-cta" href="https://edgepower.gumroad.com/" target="_blank" rel="noopener">Download Real Estate Deal Analyzer Pro Vault ($29)</a>
+            </div>
+            
+    <section style="margin-top:32px;"><h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2><div class="faq-item"><h3>Q. What DSCR ratio do investment property lenders require?</h3><p style="color:var(--muted)">Most DSCR mortgage lenders look for a Debt Service Coverage Ratio of 1.20x to 1.25x or higher to approve investor loans without personal W-2 income verification.</p></div><div class="faq-item"><h3>Q. What operating expense percentage should I reserve before mortgage payments?</h3><p style="color:var(--muted)">Conservative investors allocate 25%–32% of gross rent for property taxes, landlord insurance, 5% vacancy allowance, and 8% maintenance/CapEx reserves.</p></div></section>
     <section style="margin-top:36px;"><h2 style="font-size:1.3rem;margin-bottom:8px;">Related Calculators &amp; Financial Simulators</h2><div class="related-grid"><a class="tool-card" href="../../tools/en-llm-api-token-cost-calculator/"><span class="badge">AI &amp; Cloud FinOps</span><h3>LLM API Token Cost &amp; Prompt Caching Savings Calculator</h3><p>Estimate monthly OpenAI/Claude/Gemini API bills, token throughput, and exac...</p></a><a class="tool-card" href="../../tools/en-saas-ltv-cac-runway-simulator/"><span class="badge">SaaS &amp; Startup Finance</span><h3>SaaS LTV:CAC, Churn &amp; 12-Month MRR Growth Simulator</h3><p>Model customer lifetime value (LTV), CAC payback months, churn sensitivity,...</p></a><a class="tool-card" href="../../tools/en-freelancer-self-employment-tax-calculator/"><span class="badge">Freelance &amp; Solopreneur Finance</span><h3>Freelancer &amp; Solopreneur Net Take-Home Pay &amp; Quarterly Tax Estimator</h3><p>Calculate true net monthly take-home pay after business expenses, self-empl...</p></a><a class="tool-card" href="../../tools/en-capital-gains-dividend-compounding-calculator/"><span class="badge">Investing &amp; Wealth Tools</span><h3>Capital Gains Tax-Loss Harvesting &amp; Net Dividend Cashflow Calculator</h3><p>Simulate net capital gains tax after loss harvesting offsets and calculate ...</p></a><a class="tool-card" href="../../tools/en-ecommerce-roas-breakeven-cpa-calculator/"><span class="badge">E-Commerce &amp; Paid Ads</span><h3>E-Commerce Break-Even ROAS &amp; Target CPA Profit Calculator</h3><p>Calculate your exact break-even ROAS, maximum allowable CPA, and net ad pro...</p></a><a class="tool-card" href="../../tools/en-freelance-hourly-rate-retainer-calculator/"><span class="badge">Freelance &amp; Agency Pricing</span><h3>Freelance Minimum Billable Hourly Rate &amp; Monthly Retainer Calculator</h3><p>Reverse-engineer your required hourly rate and client retainer pricing from...</p></a></div></section>
-
-    <footer>
-      <p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p>
-    </footer>
+    <footer><p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p></footer>
   </div>
-
   <script>
     const INPUT_IDS = ["purchase_price", "down_pct", "interest_rate", "monthly_rent"];
-    function compute(v) {
-      
+    function compute(v) { 
             const loan = v.purchase_price * (1 - v.down_pct / 100);
             const r = (v.interest_rate / 100) / 12;
             const n = 360;
@@ -123,26 +61,19 @@
                     { label: "Lender DSCR Ratio (Target >= 1.25x)", value: dscr.toFixed(2) + "x" }
                 ]
             };
-        
-    }
+         }
     function refresh() {
       const vals = {};
-      for (const id of INPUT_IDS) {
-        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
-      }
+      for (const id of INPUT_IDS) vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
       const out = compute(vals);
       document.getElementById('res_primary_label').textContent = out.primary_label;
       document.getElementById('res_primary_val').textContent = out.primary_value;
-      const box = document.getElementById('res_metrics');
-      box.innerHTML = out.metrics.map(m =>
-        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
-      ).join('');
+      document.getElementById('res_metrics').innerHTML = out.metrics.map(m => `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`).join('');
     }
     for (const id of INPUT_IDS) {
-      const numEl = document.getElementById('num_' + id);
-      const rngEl = document.getElementById('rng_' + id);
-      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
-      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+      const n = document.getElementById('num_' + id), r = document.getElementById('rng_' + id);
+      n.addEventListener('input', () => { r.value = n.value; refresh(); });
+      r.addEventListener('input', () => { n.value = r.value; refresh(); });
     }
     refresh();
   </script>
