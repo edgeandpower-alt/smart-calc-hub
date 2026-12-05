@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生成AI・LLM APIトークン料金＆プロンプトキャッシュ削減額シミュレーター | SmartCalc Pro Labs</title>
+  <meta name="description" content="1日のAPIリクエスト数・入出力トークン数・キャッシュヒット率から、月額APIコストと削減額を瞬時に試算します。">
+  <meta name="keywords" content="LLM API 料金 計算, OpenAI トークン コスト シミュレーター, プロンプトキャッシュ 削減, 生成AI 開発費 試算">
+  <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-llm-api-token-cost-calculator/">
+  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-llm-api-token-cost-calculator/"> <link rel="alternate" hreflang="ja" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-llm-api-token-cost-calculator/">
+  <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "生成AI・LLM APIトークン料金＆プロンプトキャッシュ削減額シミュレーター", "inLanguage": "ja", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-llm-api-token-cost-calculator/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "なぜ入力トークンより出力トークンの方が料金が高いのですか？", "acceptedAnswer": {"@type": "Answer", "text": "出力トークンは1トークンずつ逐次生成されるためGPUメモリ帯域を多く消費し、一般的に3〜5倍の単価に設定されています。"}}, {"@type": "Question", "name": "プロンプトキャッシュのヒット率を高めるコツは？", "acceptedAnswer": {"@type": "Answer", "text": "システムプロンプトや固定ドキュメントをプロンプト先頭に固定配置することで、繰り返しリクエスト時の入力コストを最大50〜90%削減できます。"}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../../ja/index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
+      <div class="lang-pills">
+        <a class="lang-pill" href="../../tools/en-llm-api-token-cost-calculator/">🇺🇸 EN</a><a class="lang-pill active" href="../../tools/ja-llm-api-token-cost-calculator/">🇯🇵 日本語</a>
+        <a class="lang-pill" href="../../ja/index.html">すべての計算ツールを見る →</a>
+      </div>
+    </header>
+
+    <span class="badge">AI・クラウドFinOps</span>
+    <h1>生成AI・LLM APIトークン料金＆プロンプトキャッシュ削減額シミュレーター</h1>
+    <p class="subtitle">1日のAPIリクエスト数・入出力トークン数・キャッシュヒット率から、月額APIコストと削減額を瞬時に試算します。</p>
+
+    <div class="calc-grid">
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 条件・パラメータ入力</h2>
+        
+            <div class="field">
+              <label for="num_daily_reqs"><span>1日あたりのAPIリクエスト数</span></label>
+              <input type="number" id="num_daily_reqs" value="5000" min="100" max="500000" step="100">
+              <input type="range" id="rng_daily_reqs" value="5000" min="100" max="500000" step="100">
+            </div>
+            
+            <div class="field">
+              <label for="num_input_tokens"><span>平均入力トークン数 / 回</span></label>
+              <input type="number" id="num_input_tokens" value="1800" min="100" max="32000" step="100">
+              <input type="range" id="rng_input_tokens" value="1800" min="100" max="32000" step="100">
+            </div>
+            
+            <div class="field">
+              <label for="num_output_tokens"><span>平均出力トークン数 / 回</span></label>
+              <input type="number" id="num_output_tokens" value="600" min="50" max="8000" step="50">
+              <input type="range" id="rng_output_tokens" value="600" min="50" max="8000" step="50">
+            </div>
+            
+            <div class="field">
+              <label for="num_cache_hit"><span>プロンプトキャッシュヒット率 (%)</span></label>
+              <input type="number" id="num_cache_hit" value="45" min="0" max="95" step="5">
+              <input type="range" id="rng_cache_hit" value="45" min="0" max="95" step="5">
+            </div>
+            
+      </section>
+
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ リアルタイム試算結果</h2>
+        <div class="result-hero">
+          <div class="lbl" id="res_primary_label">計算中...</div>
+          <div class="val" id="res_primary_val">-</div>
+        </div>
+        <div class="metrics-list" id="res_metrics"></div>
+      </section>
+    </div>
+
+    <div class="cta-box" id="pro-pack">
+      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 実務のスプレッドシート作成時間を90%削減するプロ用パック</div>
+      <h2 style="font-size:1.25rem;color:#fff;">AI SaaS LLMコスト最適化＆FinOps自動化プロキット (HTMLダッシュボード + CSV + Python)</h2>
+      <p style="color:#cbd5e1;font-size:0.94rem;">オフライン対応Proダッシュボード、4段階予算比較CSVシート、Pythonコスト上限ガードスクリプト、最適化プレイブック一式</p>
+      <a class="btn-cta" href="https://edgepower.gumroad.com/l/npxqqt" target="_blank" rel="noopener">
+        LLM FinOps 自動化プロキットを入手する ($15 / 約¥2,200)
+      </a>
+    </div>
+
+    <div class="aff-box">
+      <div>
+        <strong style="color:#fff;">💡 おすすめ実務ツール:</strong>
+        <span style="color:var(--muted);margin-left:6px;">AIアプリ開発向け無料クレジット付きクラウド基盤</span>
+      </div>
+      <a href="https://edgepower.gumroad.com/l/npxqqt" target="_blank" rel="noopener sponsored">詳細を見る →</a>
+    </div>
+
+    <div class="ad-slot-placeholder" aria-hidden="true">ビジネス・FinOps スポンサー枠</div>
+
+    <section style="margin-top:32px;">
+      <h2 style="font-size:1.3rem;margin-bottom:14px;">よくある質問 (FAQ)</h2>
+      <div class="faq-item"><h3>Q. なぜ入力トークンより出力トークンの方が料金が高いのですか？</h3><p style="color:var(--muted)">出力トークンは1トークンずつ逐次生成されるためGPUメモリ帯域を多く消費し、一般的に3〜5倍の単価に設定されています。</p></div><div class="faq-item"><h3>Q. プロンプトキャッシュのヒット率を高めるコツは？</h3><p style="color:var(--muted)">システムプロンプトや固定ドキュメントをプロンプト先頭に固定配置することで、繰り返しリクエスト時の入力コストを最大50〜90%削減できます。</p></div>
+    </section>
+
+    
+
+    <footer>
+      <p>© 2026 SmartCalc Pro Labs · 本ツールの試算結果は参考値であり、税務・法務上の公式な助言に代わるものではありません。</p>
+    </footer>
+  </div>
+
+  <script>
+    const INPUT_IDS = ["daily_reqs", "input_tokens", "output_tokens", "cache_hit"];
+    function compute(v) {
+      
+            const monthlyReqs = v.daily_reqs * 30;
+            const rawInputUsd = (monthlyReqs * v.input_tokens / 1000000) * 2.50;
+            const cachedInputUsd = rawInputUsd * (1 - (v.cache_hit / 100) * 0.75);
+            const outputUsd = (monthlyReqs * v.output_tokens / 1000000) * 10.00;
+            const totalUsd = cachedInputUsd + outputUsd;
+            const jpyRate = 152;
+            return {
+                primary_label: "月間AI API推定コスト（円換算目安）",
+                primary_value: "約 ¥" + Math.round(totalUsd * jpyRate).toLocaleString() + " ($" + totalUsd.toFixed(2) + ")",
+                metrics: [
+                    { label: "キャッシュによる月間削減額", value: "約 ¥" + Math.round((rawInputUsd - cachedInputUsd) * jpyRate).toLocaleString() + " 削減" },
+                    { label: "月間総処理トークン数", value: ((monthlyReqs * (v.input_tokens + v.output_tokens)) / 1000000).toFixed(1) + "M トークン" },
+                    { label: "1,000リクエストあたり単価", value: "$" + ((totalUsd / monthlyReqs) * 1000).toFixed(3) },
+                    { label: "年間インフラ予算目安", value: "約 ¥" + Math.round(totalUsd * 12 * jpyRate).toLocaleString() + " / 年" }
+                ]
+            };
+        
+    }
+    function refresh() {
+      const vals = {};
+      for (const id of INPUT_IDS) {
+        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
+      }
+      const out = compute(vals);
+      document.getElementById('res_primary_label').textContent = out.primary_label;
+      document.getElementById('res_primary_val').textContent = out.primary_value;
+      const box = document.getElementById('res_metrics');
+      box.innerHTML = out.metrics.map(m =>
+        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
+      ).join('');
+    }
+    for (const id of INPUT_IDS) {
+      const numEl = document.getElementById('num_' + id);
+      const rngEl = document.getElementById('rng_' + id);
+      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
+      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+    }
+    refresh();
+  </script>
+</body>
+</html>

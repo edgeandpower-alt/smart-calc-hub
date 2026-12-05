@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-llm-api-token-cost-calculator/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-saas-ltv-cac-runway-simulator/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-freelancer-self-employment-tax-calculator/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-capital-gains-dividend-compounding-calculator/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/tools/kr-freelancer-net-income-calculator/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/tools/llm-api-token-cost-calculator/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/tools/kr-us-stock-tax-dividend-calculator/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/tools/saas-ltv-cac-runway-simulator/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/tools/ja-llm-api-token-cost-calculator/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/ja/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://edgeandpower-alt.github.io/smart-calc-hub/ko/</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

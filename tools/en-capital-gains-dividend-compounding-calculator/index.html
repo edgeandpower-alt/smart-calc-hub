@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capital Gains Tax-Loss Harvesting &amp; Net Dividend Cashflow Calculator | SmartCalc Pro Labs</title>
+  <meta name="description" content="Simulate net capital gains tax after loss harvesting offsets and calculate after-tax monthly dividend income.">
+  <meta name="keywords" content="tax loss harvesting calculator, capital gains offset estimator, after tax dividend income calculator, portfolio tax optimizer">
+  <link rel="canonical" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-capital-gains-dividend-compounding-calculator/">
+  <link rel="alternate" hreflang="en" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-capital-gains-dividend-compounding-calculator/"> <link rel="alternate" hreflang="ko" href="https://edgeandpower-alt.github.io/smart-calc-hub/tools/kr-us-stock-tax-dividend-calculator/">
+  <link rel="icon" type="image/png" href="../../assets/store_avatar.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Capital Gains Tax-Loss Harvesting & Net Dividend Cashflow Calculator", "inLanguage": "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://edgeandpower-alt.github.io/smart-calc-hub/tools/en-capital-gains-dividend-compounding-calculator/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Watch out for the 30-day Wash Sale Rule when tax-loss harvesting!", "acceptedAnswer": {"@type": "Answer", "text": "In the US, repurchasing a substantially identical security within 30 days before or after selling at a loss disallows the tax deduction for that period."}}, {"@type": "Question", "name": "Can harvested losses offset ordinary income if losses exceed gains?", "acceptedAnswer": {"@type": "Answer", "text": "In many jurisdictions (such as IRS rules), up to $3,000 of excess net capital losses per year can offset ordinary income, with remaining losses carried forward."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../../index.html"><img src="../../assets/store_avatar.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;">SmartCalc Pro Labs</a>
+      <div class="lang-pills">
+        <a class="lang-pill active" href="../../tools/en-capital-gains-dividend-compounding-calculator/">🇺🇸 EN</a><a class="lang-pill" href="../../tools/kr-us-stock-tax-dividend-calculator/">🇰🇷 한국어</a>
+        <a class="lang-pill" href="../../index.html">All Calculators →</a>
+      </div>
+    </header>
+
+    <span class="badge">Investing &amp; Wealth Tools</span>
+    <h1>Capital Gains Tax-Loss Harvesting &amp; Net Dividend Cashflow Calculator</h1>
+    <p class="subtitle">Simulate net capital gains tax after loss harvesting offsets and calculate after-tax monthly dividend income.</p>
+
+    <div class="calc-grid">
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">📊 Input Parameters</h2>
+        
+            <div class="field">
+              <label for="num_realized_gains"><span>Realized Capital Gains ($)</span></label>
+              <input type="number" id="num_realized_gains" value="18000" min="0" max="500000" step="500">
+              <input type="range" id="rng_realized_gains" value="18000" min="0" max="500000" step="500">
+            </div>
+            
+            <div class="field">
+              <label for="num_harvested_losses"><span>Harvested Capital Losses ($)</span></label>
+              <input type="number" id="num_harvested_losses" value="4500" min="0" max="500000" step="500">
+              <input type="range" id="rng_harvested_losses" value="4500" min="0" max="500000" step="500">
+            </div>
+            
+            <div class="field">
+              <label for="num_cap_tax_rate"><span>Capital Gains Tax Rate (%)</span></label>
+              <input type="number" id="num_cap_tax_rate" value="15" min="0" max="37" step="1">
+              <input type="range" id="rng_cap_tax_rate" value="15" min="0" max="37" step="1">
+            </div>
+            
+            <div class="field">
+              <label for="num_div_portfolio"><span>Dividend Portfolio Value ($)</span></label>
+              <input type="number" id="num_div_portfolio" value="60000" min="1000" max="2000000" step="1000">
+              <input type="range" id="rng_div_portfolio" value="60000" min="1000" max="2000000" step="1000">
+            </div>
+            
+      </section>
+
+      <section class="panel">
+        <h2 style="font-size:1.1rem;margin-bottom:16px;">✅ Live Simulation Results</h2>
+        <div class="result-hero">
+          <div class="lbl" id="res_primary_label">Calculating...</div>
+          <div class="val" id="res_primary_val">-</div>
+        </div>
+        <div class="metrics-list" id="res_metrics"></div>
+      </section>
+    </div>
+
+    <div class="cta-box" id="pro-pack">
+      <div style="font-size:0.85rem;color:#6ee7b7;font-weight:700;">🚀 SAVE 90% OF SPREADSHEET WORK — INSTANT DOWNLOAD</div>
+      <h2 style="font-size:1.25rem;color:#fff;">Portfolio Tax-Loss Harvesting &amp; Monthly Dividend Rebalancing Pro Tracker</h2>
+      <p style="color:#cbd5e1;font-size:0.94rem;">Offline interactive portfolio tax dashboard, rebalancing spreadsheet (.csv), Python sensitivity CLI, and year-end tax harvesting guide.</p>
+      <a class="btn-cta" href="https://edgepower.gumroad.com/l/okahau" target="_blank" rel="noopener">
+        Download Portfolio Tax &amp; Dividend Pro Kit ($12)
+      </a>
+    </div>
+
+    <div class="aff-box">
+      <div>
+        <strong style="color:#fff;">💡 Recommended Tool:</strong>
+        <span style="color:var(--muted);margin-left:6px;">Track All Brokerage Dividends &amp; Tax Lots Automatically</span>
+      </div>
+      <a href="https://edgepower.gumroad.com/l/okahau" target="_blank" rel="noopener sponsored">Learn More →</a>
+    </div>
+
+    <div class="ad-slot-placeholder" aria-hidden="true">Sponsored Business &amp; FinOps Partner Slot</div>
+
+    <section style="margin-top:32px;">
+      <h2 style="font-size:1.3rem;margin-bottom:14px;">Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-item"><h3>Q. Watch out for the 30-day Wash Sale Rule when tax-loss harvesting!</h3><p style="color:var(--muted)">In the US, repurchasing a substantially identical security within 30 days before or after selling at a loss disallows the tax deduction for that period.</p></div><div class="faq-item"><h3>Q. Can harvested losses offset ordinary income if losses exceed gains?</h3><p style="color:var(--muted)">In many jurisdictions (such as IRS rules), up to $3,000 of excess net capital losses per year can offset ordinary income, with remaining losses carried forward.</p></div>
+    </section>
+
+    <section style="margin-top:36px;"><h2 style="font-size:1.3rem;margin-bottom:8px;">Related Calculators &amp; Financial Simulators</h2><div class="related-grid"><a class="tool-card" href="../../tools/en-llm-api-token-cost-calculator/"><span class="badge">AI &amp; Cloud FinOps</span><h3>LLM API Token Cost &amp; Prompt Caching Savings Calculator</h3><p>Estimate monthly OpenAI/Claude/Gemini API bills, token throughput, and exac...</p></a><a class="tool-card" href="../../tools/en-saas-ltv-cac-runway-simulator/"><span class="badge">SaaS &amp; Startup Finance</span><h3>SaaS LTV:CAC, Churn &amp; 12-Month MRR Growth Simulator</h3><p>Model customer lifetime value (LTV), CAC payback months, churn sensitivity,...</p></a><a class="tool-card" href="../../tools/en-freelancer-self-employment-tax-calculator/"><span class="badge">Freelance &amp; Solopreneur Finance</span><h3>Freelancer &amp; Solopreneur Net Take-Home Pay &amp; Quarterly Tax Estimator</h3><p>Calculate true net monthly take-home pay after business expenses, self-empl...</p></a></div></section>
+
+    <footer>
+      <p>© 2026 SmartCalc Pro Labs · For estimation and modeling purposes only; does not constitute formal legal or tax advice.</p>
+    </footer>
+  </div>
+
+  <script>
+    const INPUT_IDS = ["realized_gains", "harvested_losses", "cap_tax_rate", "div_portfolio"];
+    function compute(v) {
+      
+            const netGains = Math.max(0, v.realized_gains - v.harvested_losses);
+            const estTax = netGains * (v.cap_tax_rate / 100);
+            const taxSaved = Math.min(v.realized_gains, v.harvested_losses) * (v.cap_tax_rate / 100);
+            const netAnnualDiv = v.div_portfolio * 0.042 * (1 - 0.15);
+            return {
+                primary_label: "Estimated Net Capital Gains Tax Due",
+                primary_value: "$" + Math.round(estTax).toLocaleString(),
+                metrics: [
+                    { label: "Tax Saved via Loss Harvesting", value: "$" + Math.round(taxSaved).toLocaleString() + " saved" },
+                    { label: "Net Taxable Gain After Offset", value: "$" + Math.round(netGains).toLocaleString() },
+                    { label: "After-Tax Annual Dividend Yield (4.2% base)", value: "$" + Math.round(netAnnualDiv).toLocaleString() + " / yr" },
+                    { label: "Monthly Passive Dividend Cashflow", value: "$" + Math.round(netAnnualDiv / 12).toLocaleString() + " / mo" }
+                ]
+            };
+        
+    }
+    function refresh() {
+      const vals = {};
+      for (const id of INPUT_IDS) {
+        vals[id] = parseFloat(document.getElementById('num_' + id).value) || 0;
+      }
+      const out = compute(vals);
+      document.getElementById('res_primary_label').textContent = out.primary_label;
+      document.getElementById('res_primary_val').textContent = out.primary_value;
+      const box = document.getElementById('res_metrics');
+      box.innerHTML = out.metrics.map(m =>
+        `<div class="metric-item"><span>${m.label}</span><strong>${m.value}</strong></div>`
+      ).join('');
+    }
+    for (const id of INPUT_IDS) {
+      const numEl = document.getElementById('num_' + id);
+      const rngEl = document.getElementById('rng_' + id);
+      numEl.addEventListener('input', () => { rngEl.value = numEl.value; refresh(); });
+      rngEl.addEventListener('input', () => { numEl.value = rngEl.value; refresh(); });
+    }
+    refresh();
+  </script>
+</body>
+</html>
