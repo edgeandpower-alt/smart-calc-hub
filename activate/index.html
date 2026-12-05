@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1-Click IDE License Activation — SmartCalc Pro Labs</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #0b1120; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+    .card { max-width: 520px; width: 100%; background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 28px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+    .badge { display: inline-block; background: rgba(52,211,153,0.14); color: #34d399; border: 1px solid #10b981; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.55; margin: 0 0 18px; }
+    input { width: 100%; box-sizing: border-box; padding: 11px 13px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-family: monospace; font-size: 14px; margin-bottom: 14px; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button { padding: 11px 14px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; font-size: 13.5px; }
+    .pri { background: #2563eb; color: #fff; }
+    .sec { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">⚡ Instant 1-Click IDE Activation</div>
+    <h1>Activate Your Pro Extension</h1>
+    <p>Paste the Polar.sh license key from your receipt below (or if pre-filled, click your editor to unlock Pro in 1 click):</p>
+    <input id="key" placeholder="SCPRO-XXXX-XXXX-XXXX" />
+    <div class="btns">
+      <button class="pri" onclick="launch('cursor')">Activate in Cursor</button>
+      <button class="sec" onclick="launch('vscode')">Activate in VS Code</button>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const ext = params.get('ext') || 'smartcalclabs.envguard-pro';
+    if (params.get('key')) document.getElementById('key').value = params.get('key');
+    function launch(scheme) {
+      const k = document.getElementById('key').value.trim();
+      if (!k) { alert('Please enter your license key first.'); return; }
+      location.href = `${scheme}://${ext}/activate?key=${encodeURIComponent(k)}`;
+    }
+  </script>
+</body>
+</html>
